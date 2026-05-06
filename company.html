@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company — EOM Pharmaceutical Holdings, Inc.</title>
+<meta name="description" content="EOM Pharmaceutical Holdings, Inc. (OTC: IMUC) is a clinical-stage biopharmaceutical holding company headquartered in Montvale, NJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EOM Pharmaceuticals — Design Tokens
+   Shared across all pages. Single source of truth.
+   ============================================================ */
+
+:root {
+  /* Ink (neutrals, warm-leaning slate) */
+  --ink: #0F172A;
+  --ink-muted: #334155;
+  --ink-soft: #64748B;
+
+  /* Accent (umber) */
+  --accent: #9E6B3B;        /* primary accent — rules, dots, marks */
+  --accent-ink: #8A5D33;    /* darker for inline text links (WCAG AA on white) */
+  --accent-soft: #C9996B;   /* on dark surfaces only */
+  --accent-tint: rgba(158, 107, 59, 0.12);
+
+  /* Surfaces (warm) */
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #FDFBF7;  /* warm cream — used for raised sections */
+  --surface-raised: #FDFBF7;/* unified with soft; kept for back-compat */
+
+  /* Rules */
+  --rule: #E7E2D8;          /* warm hairline (slightly warmer than cool slate) */
+  --rule-strong: #CFC8BA;
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgba(158, 107, 59, 0.32);
+
+  /* Layout */
+  --max-width: 1280px;
+  --gutter: 32px;
+  --nav-h: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Resets & Base
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 17px; line-height: 1.55;
+  color: var(--ink); background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessible focus for every interactive element */
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 2px;
+}
+
+/* Shared utilities */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
+.display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
+.eyebrow { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.accent-rule { display: block; width: 64px; height: 2px; background: var(--accent); margin: 32px 0; }
+
+/* ============================================================
+   Shared Nav
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--rule);
+  z-index: 100;
+}
+.nav-inner { height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; }
+.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.wordmark-text { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 32px; }
+.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.nav-links a {
+  font-size: 14px; color: var(--ink-muted); text-decoration: none;
+  transition: color 160ms var(--ease); position: relative;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); }
+.nav-links a.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -22px;
+  height: 2px; background: var(--accent);
+}
+.nav-links a.external::after { content: ' ↗'; color: var(--ink-soft); font-size: 11px; margin-left: 2px; position: static; height: auto; background: transparent; }
+.ticker-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--ink-soft); padding: 4px 10px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.ticker-tag:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+/* ============================================================
+   Shared Footer
+   ============================================================ */
+.footer { background: var(--surface); padding: 80px 0 36px; border-top: 1px solid var(--rule); }
+.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 64px; }
+.footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
+.footer .wordmark { margin-bottom: 18px; }
+.footer .wordmark-text { font-size: 24px; }
+.footer-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; max-width: 34ch; margin-bottom: 24px; }
+.footer-addr { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-style: normal; }
+.footer-addr a { color: var(--ink-soft); text-decoration: none; }
+.footer-addr a:hover { color: var(--accent-ink); }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 11px; font-size: 14px; }
+.footer a { color: var(--ink-muted); text-decoration: none; transition: color 160ms var(--ease); }
+.footer a:hover { color: var(--accent-ink); }
+.footer-bottom { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
+.footer-bottom-links { display: flex; gap: 28px; list-style: none; }
+.footer-social { display: flex; gap: 12px; margin-top: 8px; }
+.footer-social a {
+  width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-muted); transition: all 200ms var(--ease);
+}
+.footer-social a:hover { color: var(--accent-ink); border-color: var(--accent); }
+.footer-social svg { width: 15px; height: 15px; }
+
+@media (max-width: 900px) {
+  :root { --gutter: 24px; }
+  .nav-links .desktop-only { display: none; }
+  .nav-right { gap: 16px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-grid > *:first-child { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 540px) {
+  .nav-links { display: none; }
+}
+
+</style>
+<style>
+.page-head { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 72px; border-bottom: 1px solid var(--rule); }
+.breadcrumb { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 32px; }
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 160ms; }
+.breadcrumb a:hover { border-bottom-color: var(--accent); }
+.page-head h1 { font-size: clamp(48px, 6.4vw, 88px); max-width: 14ch; margin-bottom: 32px; }
+.page-head .lead { font-size: clamp(18px, 1.4vw, 22px); line-height: 1.55; color: var(--ink-muted); max-width: 58ch; }
+.page-head .lead strong { color: var(--ink); font-weight: 500; }
+
+/* ABOUT / STRUCTURE */
+.about { padding: 112px 0; }
+.about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; }
+.about-grid .eyebrow { margin-bottom: 20px; }
+.about-grid h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; }
+.about-grid p { font-size: 17px; line-height: 1.7; color: var(--ink-muted); max-width: 64ch; }
+.about-grid p + p { margin-top: 18px; }
+.about-grid p strong { color: var(--ink); font-weight: 500; }
+
+.corp-structure { margin-top: 48px; padding: 40px; background: var(--surface-soft); border: 1px solid var(--rule); }
+
+/* MEANING — what EOM means */
+.meaning { padding: 112px 0; background: var(--ink); color: #F4F1EC; }
+.meaning-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; }
+.meaning-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.meaning h2 { font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.02em; color: #F4F1EC; margin-top: 22px; }
+.meaning .lede { font-size: 17px; line-height: 1.7; color: rgba(244,241,236,0.78); margin-bottom: 48px; max-width: 60ch; }
+.meaning .lede strong { color: #F4F1EC; font-weight: 500; }
+.meaning-mark { display: flex; align-items: center; justify-content: center; padding: 56px 0 8px; }
+.meaning-cards { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid rgba(244,241,236,0.14); }
+.meaning-card { display: grid; grid-template-columns: 64px 1fr; gap: 28px; padding: 32px 0; border-bottom: 1px solid rgba(244,241,236,0.14); align-items: start; }
+.meaning-num { font-family: 'Newsreader', serif; font-size: 32px; font-weight: 300; color: var(--accent); line-height: 1; padding-top: 4px; }
+.meaning-card h4 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; line-height: 1.2; color: #F4F1EC; margin-bottom: 6px; letter-spacing: -0.005em; }
+.meaning-hebrew { font-size: 22px; line-height: 1.4; color: var(--accent); margin-bottom: 10px; direction: rtl; font-family: 'Newsreader', 'Times New Roman', serif; }
+.meaning-card p { font-size: 15px; line-height: 1.65; color: rgba(244,241,236,0.72); margin: 0; max-width: 56ch; }
+.meaning-card p strong { color: #F4F1EC; font-weight: 500; }.corp-structure h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 28px; }
+.corp-diagram { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 440px; }
+.corp-box { padding: 18px 22px; border: 1px solid var(--rule-strong); background: #fff; }
+.corp-box-title { font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 4px; }
+.corp-box-sub { font-size: 12px; color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+.corp-connector { width: 1px; height: 24px; background: var(--rule-strong); margin-left: 40px; }
+.corp-child { margin-left: 40px; border-left: 2px solid var(--accent); }
+
+/* LEADERSHIP */
+.leadership { padding: 112px 0; background: var(--surface-soft); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.leadership-head { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: end; margin-bottom: 64px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.leadership-head h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin-top: 20px; }
+.leadership-head p { color: var(--ink-muted); font-size: 16px; line-height: 1.6; max-width: 48ch; }
+.leaders { display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px 80px; }
+.leader { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: start; }
+.leader-photo { width: 120px; height: 150px; background: linear-gradient(160deg, #EEE4D2, #D9CCB4); border: 1px solid var(--rule-strong); position: relative; overflow: hidden; }
+.leader-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(15,23,42,0.06)); }
+.leader-photo .initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Newsreader', serif; font-weight: 400; font-size: 48px; color: var(--accent-ink); letter-spacing: -0.02em; }
+.leader-role { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+.leader-name { font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 6px; }
+.leader-title { font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; font-style: italic; font-family: 'Newsreader', serif; }
+.leader-bio { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+
+/* BOARD */
+.board { padding: 112px 0; }
+.board-head { margin-bottom: 48px; }
+.board-head .eyebrow { margin-bottom: 16px; }
+.board-head h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 20ch; }
+.board-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+.board-member { padding: 28px 0; border-bottom: 1px solid var(--rule); padding-right: 48px; }
+.board-member:nth-child(even) { padding-left: 48px; padding-right: 0; border-left: 1px solid var(--rule); }
+.board-name { font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 4px; }
+.board-affil { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+
+/* CONTACT */
+.contact { padding: 112px 0; background: var(--ink); color: #fff; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; }
+.contact-col .eyebrow { color: var(--accent-soft); margin-bottom: 16px; }
+.contact-col h2 { font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.15; letter-spacing: -0.015em; color: #fff; margin-bottom: 24px; }
+.contact-col h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; color: #fff; margin-bottom: 8px; letter-spacing: -0.01em; }
+.contact-col p, .contact-col address { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.72); font-style: normal; margin-bottom: 18px; }
+.contact-col a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); transition: border-color 200ms; }
+.contact-col a:hover { border-bottom-color: var(--accent-soft); }
+.contact-block + .contact-block { margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.12); }
+
+@media (max-width: 900px) {
+  .about, .leadership, .board, .contact { padding: 72px 0; }
+  .meaning { padding: 72px 0; }
+  .meaning-grid { grid-template-columns: 1fr; gap: 36px; }
+  .meaning-mark { padding: 24px 0; }
+  .about-grid, .leadership-head, .leaders, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .leaders { gap: 48px; }
+  .leader { grid-template-columns: 90px 1fr; gap: 22px; }
+  .leader-photo { width: 90px; height: 112px; }
+  .leader-photo .initials { font-size: 36px; }
+  .board-list { grid-template-columns: 1fr; }
+  .board-member, .board-member:nth-child(even) { padding: 24px 0; border-left: none; padding-left: 0; padding-right: 0; }
+  .page-head { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="wordmark" aria-label="EOM Pharmaceuticals — home">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M 20,6 A 14,14 0 0 0 20,34" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><path d="M 20,6 A 14,14 0 0 1 20,34" fill="none" stroke="#9E6B3B" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="1.2" fill="#9E6B3B"/></svg>
+      <span class="wordmark-text">EOM</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li class="desktop-only"><a href="science.html">Science &amp; Pipeline</a></li>
+        <li class="desktop-only"><a href="company.html" class="active">Company</a></li>
+        <li class="desktop-only"><a href="news.html">News</a></li>
+        <li class="desktop-only"><a href="investors.html">Investors</a></li>
+      </ul>
+      <a href="investors.html" class="ticker-tag">OTC: IMUC</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEAD -->
+<header class="page-head">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Company</div>
+    <h1 class="display">A small company with a long clinical record.</h1>
+    <p class="lead">EOM Pharmaceutical Holdings, Inc. (<strong>OTC: IMUC</strong>) is a clinical-stage biopharmaceutical holding company headquartered in Montvale, New Jersey. Its wholly-owned operating subsidiary, EOM Pharmaceuticals, Inc., advances EOM613 and EOM147.</p>
+  </div>
+</header>
+
+<!-- ABOUT + STRUCTURE -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">About the company</div>
+        <h2 class="display">Focused on a published asset.</h2>
+      </div>
+      <div>
+        <p>EOM was formed to advance a clinical-stage immunomodulator, <strong>EOM613</strong>, with decades of published peer-reviewed study under multiple names. The Company's strategy is to develop EOM613 across selected inflammatory, autoimmune, and infectious-disease indications, and to advance <strong>EOM147</strong> in retinal disease.</p>
+        <p>The Company operates lean. Development is conducted with a small internal team supported by contract research organizations, regulatory counsel, and academic collaborators. Corporate offices are in Montvale, New Jersey.</p>
+
+        <div class="corp-structure">
+          <h4>Corporate structure</h4>
+          <div class="corp-diagram">
+            <div class="corp-box"><div class="corp-box-title">EOM Pharmaceutical Holdings, Inc.</div><div class="corp-box-sub">Parent · OTC: IMUC</div></div>
+            <div class="corp-connector"></div>
+            <div class="corp-box corp-child"><div class="corp-box-title">EOM Pharmaceuticals, Inc.</div><div class="corp-box-sub">Wholly-owned operating subsidiary</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEANING — What EOM means -->
+<section class="meaning">
+  <div class="container">
+    <div class="meaning-grid">
+      <div>
+        <div class="meaning-eyebrow">What EOM means</div>
+        <h2>Two readings.<br>One mark.</h2>
+        <div class="meaning-mark">
+          <svg viewBox="0 0 160 160" width="180" aria-hidden="true">
+            <path d="M 80,16 A 64,64 0 0 0 80,144" fill="none" stroke="#F4F1EC" strokeWidth="6" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 80,16 A 64,64 0 0 1 80,144" fill="none" stroke="#C68B5C" strokeWidth="6" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="2.4" fill="#C68B5C"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="lede">The EOM mark is a single circle composed of two arcs — meeting precisely at top and bottom, with a small point at the center. From distance it reads as one whole. Up close, <strong>two meanings</strong> reveal themselves.</p>
+        <div class="meaning-cards">
+          <div class="meaning-card">
+            <div class="meaning-num">01</div>
+            <div>
+              <h4>Every one matters</h4>
+              <p>Two arcs in dialogue — <strong>every individual held</strong>, and the science itself is two directions meeting in balance.</p>
+            </div>
+          </div>
+          <div class="meaning-card">
+            <div class="meaning-num">02</div>
+            <div>
+              <h4>Essence of medicine</h4>
+              <p>The center point is <strong>the molecule, the core</strong> — the thing that heals when everything extraneous is stripped away.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership">
+  <div class="container">
+    <div class="leadership-head">
+      <div><div class="eyebrow">Leadership</div><h2 class="display">Management team.</h2></div>
+      <p>EOM is led by a small team with deep experience in drug development, regulatory affairs, public-company finance, and the science underlying EOM613.</p>
+    </div>
+    <div class="leaders">
+      <article class="leader">
+        <div class="leader-photo"><span class="initials">EG</span></div>
+        <div>
+          <div class="leader-role">Founder, Chairman &amp; Chief Executive Officer</div>
+          <h3 class="leader-name">Eli Goldberger</h3>
+          <div class="leader-title">EOM Pharmaceutical Holdings, Inc.</div>
+          <p class="leader-bio">Eli Goldberger is Founder, Chairman and Chief Executive Officer of EOM Pharmaceutical Holdings, and a successful entrepreneur, focusing on advancing innovations in pharmaceuticals, women's health and energy. He is also the founder of Preprogen LLC, a company dedicated to improving global healthcare for women, and currently serves on the Board of Directors of Universal Energy Corp. Formerly, Mr. Goldberger was Founder &amp; CEO of Payday Solutions, a regional payroll and human capital management company.</p>
+        </div>
+      </article>
+      <article class="leader">
+        <div class="leader-photo"><span class="initials">IT</span></div>
+        <div>
+          <div class="leader-role">Chief Executive Officer</div>
+          <h3 class="leader-name">Dr. Irach B. Taraporewala, Ph.D.</h3>
+          <div class="leader-title">EOM Pharmaceuticals, Inc. (operating subsidiary)</div>
+          <p class="leader-bio">Highly seasoned pharmaceutical executive with over 25 years of experience in drug development and regulatory strategy. Dr. Taraporewala has multiple accomplishments in drug discovery, development and delivery, pharmaceutical formulations, medical devices, radiopharmaceuticals, DNA diagnostics and pharmaceutical regulatory affairs across ophthalmology, cancer, inflammation, immunology, endocrine, CNS, infectious disease, malaria and cachexia. Prior to EOM, he was the founder, CEO, President, and Board member of OHR Pharmaceutical, which he grew from a small OTC company into a NASDAQ-listed clinical-stage biopharmaceutical valued over $200M. During his earlier tenure at Advanced Viral Research Corp., he led the chemistry and manufacturing teams in the development of the current processes for the formulation, manufacture and testing of EOM613. Dr. Taraporewala earned his Bachelor's and Master's degrees in Chemistry and Microbiology from the University of Bombay, India, and a Ph.D. in Medicinal Chemistry from the Philadelphia College of Pharmacy.</p>
+        </div>
+      </article>
+      <article class="leader">
+        <div class="leader-photo"><span class="initials">SH</span></div>
+        <div>
+          <div class="leader-role">Co-Founder, Chief Scientific Officer &amp; Medical Director</div>
+          <h3 class="leader-name">Dr. Shalom Z. Hirschman, M.D.</h3>
+          <div class="leader-title">Inventor of EOM613</div>
+          <p class="leader-bio">Dr. Shalom Z. Hirschman is the Co-founder, Chief Scientific Officer and Medical Director of EOM Pharmaceuticals. An academic physician, research scientist, educator, and biotechnology entrepreneur with a long and illustrious career. A graduate of the Albert Einstein College of Medicine, Dr. Hirschman served as intern and resident at The Massachusetts General Hospital of Harvard Medical School, followed by years of molecular biology research at the National Institutes of Health. He joined the founding faculty of The Mount Sinai School of Medicine where he was appointed Director of the Division of Infectious Diseases and Professor of Medicine, later serving as vice-chairman of the Department of Medicine. After three decades at Mount Sinai, he joined Advanced Viral Research Corp. as CEO, President, and Chief Scientific Officer, where he created a new type of peptide-based drug, built an FDA-approved manufacturing facility, and brought the drug into clinical trials. He is one of the three founders of Touro College and the Touro University System.</p>
+        </div>
+      </article>
+      <article class="leader">
+        <div class="leader-photo"><span class="initials">WD</span></div>
+        <div>
+          <div class="leader-role">Chief Financial Officer &amp; Treasurer</div>
+          <h3 class="leader-name">Wayne I. Danson, CPA</h3>
+          <div class="leader-title">EOM Pharmaceutical Holdings, Inc.</div>
+          <p class="leader-bio">Wayne I. Danson, CPA, is the Chief Financial Officer and Treasurer of EOM Pharmaceuticals. He has over 35 years of experience in international and corporate taxation, financial advisory services including investment banking and mergers and acquisitions, business strategy, corporate finance, tax structuring, turnaround consulting, and entrepreneurship. Prior to EOM, Mr. Danson co-founded JDAP Capital Advisors, LLC, and founded Encompass Group Affiliates, Inc., a publicly traded logistics organization that he grew to over $100 million in sales as President, CEO, and Chairman. Since 1999 he has been President and CEO of Danson Partners, LLC. Earlier, he held partnership and leadership positions with PricewaterhouseCoopers and Ernst &amp; Young as a Managing Tax Partner. He is currently the lead Independent Board Member and Audit Committee Chair of Optigenex, Inc. He graduated with honors from Bernard M. Baruch College with a BBA in Accounting and is a CPA and member of the American Institute and New York State Societies of Certified Public Accountants.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="board">
+  <div class="container">
+    <div class="board-head">
+      <div class="eyebrow">Board of directors</div>
+      <h2 class="display">Board of directors.</h2>
+    </div>
+    <div class="board-list">
+      <article class="board-member"><div class="board-name">Eli Goldberger</div><div class="board-affil">Chairman of the Board</div></article>
+      <article class="board-member"><div class="board-name">Director appointments to be announced</div><div class="board-affil">Independent &amp; affiliated directors</div></article>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:24px; max-width:60ch;">Additional Board appointments to be confirmed and disclosed in the Company's next periodic filing with the SEC.</p>
+  </div>
+</section>
+
+<!-- SAB -->
+<section class="sab" id="sab" style="padding: 112px 0; background: var(--surface-soft); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="container">
+    <div class="leadership-head" style="margin-bottom: 56px;">
+      <div><div class="eyebrow">Scientific Advisory Board</div><h2 class="display">Scientific Advisory Board.</h2></div>
+      <p>The SAB is chaired by a former senior R&amp;D executive at one of the largest pharmaceutical companies in the world. Additional members will be announced as the SAB is built out.</p>
+    </div>
+    <article class="leader" style="grid-template-columns: 160px 1fr; gap: 40px; max-width: 980px;">
+      <div class="leader-photo" style="width: 160px; height: 200px;"><span class="initials">FD</span></div>
+      <div>
+        <div class="leader-role">Chair, Scientific Advisory Board</div>
+        <h3 class="leader-name">Dr. Frank L. Douglas, Ph.D., M.D.</h3>
+        <div class="leader-title">Former EVP R&amp;D and Board of Management Member, Aventis SA (now Sanofi)</div>
+        <p class="leader-bio">Award-winning industry veteran with more than three decades of experience in healthcare, pharmaceuticals, and entrepreneurship. Former Member of the Board of Management and Executive Vice President for Research, Development and Regulatory Affairs at Aventis SA (now Sanofi SA), where his teams led the development and marketing approval of many drugs, including billion-dollar brands <strong>Allegra®, Lantus®, and Taxotere®</strong>. Dr. Douglas has held academic positions including Professor of the Practice at the MIT Sloan School of Management, the Harvard-MIT Health Sciences and Technology Program, and the MIT Department of Biomedical Engineering. He was founder and first executive director of the MIT Center for Biomedical Innovation. Recipient of the Weill Cornell Medical College Alumni Special Achievement Award (2016) and the NOBCChE Lifetime Achievement Award (2002). He holds a BS in Chemistry from Lehigh University, and a Ph.D. in Physical Chemistry and an M.D. from Cornell University.</p>
+      </div>
+    </article>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:32px; max-width:60ch;">Additional Scientific Advisory Board members to be announced.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-col">
+        <div class="eyebrow">Get in touch</div>
+        <h2>For investor, media, and business development inquiries.</h2>
+        <p style="max-width: 46ch;">EOM welcomes outreach from analysts, institutional investors, strategic partners, scientific collaborators, and journalists. Please direct inquiries to the channels below.</p>
+      </div>
+      <div class="contact-col">
+        <div class="contact-block">
+          <h3>Corporate</h3>
+          <address>136 Summit Avenue, Suite 100<br>Montvale, NJ 07645<br>United States<br><a href="tel:+12013510605">(201) 351-0605</a><br><a href="mailto:info@eompharma.com">info@eompharma.com</a></address>
+        </div>
+        <div class="contact-block">
+          <h3>Investor relations</h3>
+          <address><a href="mailto:ir@eompharma.com">ir@eompharma.com</a><br><a href="https://investors.eompharma.com" target="_blank" rel="noopener">investors.eompharma.com</a></address>
+        </div>
+        <div class="contact-block">
+          <h3>Media &amp; partnerships</h3>
+          <address><a href="mailto:media@eompharma.com">media@eompharma.com</a></address>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="wordmark">
+          <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M 20,6 A 14,14 0 0 0 20,34" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><path d="M 20,6 A 14,14 0 0 1 20,34" fill="none" stroke="#9E6B3B" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="1.2" fill="#9E6B3B"/></svg>
+          <span class="wordmark-text">EOM</span>
+        </a>
+        <p class="footer-desc">EOM Pharmaceutical Holdings, Inc. is a clinical-stage pharmaceutical holding company. Its wholly-owned operating subsidiary, EOM Pharmaceuticals, Inc., advances EOM613 and EOM147.</p>
+        <address class="footer-addr">136 Summit Avenue, Suite 100<br>Montvale, NJ 07645<br>(201) 351-0605<br><a href="mailto:info@eompharma.com">info@eompharma.com</a></address>
+      </div>
+      <div><h4>Sitemap</h4><ul><li><a href="science.html">Science &amp; Pipeline</a></li><li><a href="company.html">Company</a></li><li><a href="news.html">News</a></li><li><a href="investors.html">Investors</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#" aria-disabled="true" title="Coming soon">Privacy <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li><li><a href="#" aria-disabled="true" title="Coming soon">Terms <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li><li><a href="safe-harbor.html">Safe Harbor</a></li><li><a href="#" aria-disabled="true" title="Coming soon">Accessibility <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li></ul></div>
+      <div>
+        <h4>Follow</h4>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/eompharma" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+          <a href="https://twitter.com/eompharma" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 EOM Pharmaceuticals, Inc., a wholly-owned operating subsidiary of EOM Pharmaceutical Holdings, Inc. (OTC: IMUC).</div>
+      <ul class="footer-bottom-links"><li><a href="safe-harbor.html">Forward-looking statements</a></li><li><a href="company.html#contact">Contact</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
