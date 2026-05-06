@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Harbor — Forward-Looking Statements — EOM Pharmaceutical Holdings, Inc.</title>
+<meta name="description" content="Safe Harbor statement and forward-looking-statement disclosures for EOM Pharmaceutical Holdings, Inc. (OTC: IMUC).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EOM Pharmaceuticals — Design Tokens
+   Shared across all pages. Single source of truth.
+   ============================================================ */
+
+:root {
+  /* Ink (neutrals, warm-leaning slate) */
+  --ink: #0F172A;
+  --ink-muted: #334155;
+  --ink-soft: #64748B;
+
+  /* Accent (umber) */
+  --accent: #9E6B3B;        /* primary accent — rules, dots, marks */
+  --accent-ink: #8A5D33;    /* darker for inline text links (WCAG AA on white) */
+  --accent-soft: #C9996B;   /* on dark surfaces only */
+  --accent-tint: rgba(158, 107, 59, 0.12);
+
+  /* Surfaces (warm) */
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #FDFBF7;  /* warm cream — used for raised sections */
+  --surface-raised: #FDFBF7;/* unified with soft; kept for back-compat */
+
+  /* Rules */
+  --rule: #E7E2D8;          /* warm hairline (slightly warmer than cool slate) */
+  --rule-strong: #CFC8BA;
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgba(158, 107, 59, 0.32);
+
+  /* Layout */
+  --max-width: 1280px;
+  --gutter: 32px;
+  --nav-h: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Resets & Base
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 17px; line-height: 1.55;
+  color: var(--ink); background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessible focus for every interactive element */
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 2px;
+}
+
+/* Shared utilities */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
+.display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
+.eyebrow { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.accent-rule { display: block; width: 64px; height: 2px; background: var(--accent); margin: 32px 0; }
+
+/* ============================================================
+   Shared Nav
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--rule);
+  z-index: 100;
+}
+.nav-inner { height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; }
+.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.wordmark-text { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 32px; }
+.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.nav-links a {
+  font-size: 14px; color: var(--ink-muted); text-decoration: none;
+  transition: color 160ms var(--ease); position: relative;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); }
+.nav-links a.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -22px;
+  height: 2px; background: var(--accent);
+}
+.nav-links a.external::after { content: ' ↗'; color: var(--ink-soft); font-size: 11px; margin-left: 2px; position: static; height: auto; background: transparent; }
+.ticker-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--ink-soft); padding: 4px 10px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.ticker-tag:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+/* ============================================================
+   Shared Footer
+   ============================================================ */
+.footer { background: var(--surface); padding: 80px 0 36px; border-top: 1px solid var(--rule); }
+.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 64px; }
+.footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
+.footer .wordmark { margin-bottom: 18px; }
+.footer .wordmark-text { font-size: 24px; }
+.footer-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; max-width: 34ch; margin-bottom: 24px; }
+.footer-addr { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-style: normal; }
+.footer-addr a { color: var(--ink-soft); text-decoration: none; }
+.footer-addr a:hover { color: var(--accent-ink); }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 11px; font-size: 14px; }
+.footer a { color: var(--ink-muted); text-decoration: none; transition: color 160ms var(--ease); }
+.footer a:hover { color: var(--accent-ink); }
+.footer-bottom { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
+.footer-bottom-links { display: flex; gap: 28px; list-style: none; }
+.footer-social { display: flex; gap: 12px; margin-top: 8px; }
+.footer-social a {
+  width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-muted); transition: all 200ms var(--ease);
+}
+.footer-social a:hover { color: var(--accent-ink); border-color: var(--accent); }
+.footer-social svg { width: 15px; height: 15px; }
+
+@media (max-width: 900px) {
+  :root { --gutter: 24px; }
+  .nav-links .desktop-only { display: none; }
+  .nav-right { gap: 16px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-grid > *:first-child { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 540px) {
+  .nav-links { display: none; }
+}
+
+</style>
+<style>
+.page-head { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 56px; border-bottom: 1px solid var(--rule); }
+.breadcrumb { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; }
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 160ms; }
+.breadcrumb a:hover { border-bottom-color: var(--accent); color: var(--ink-muted); }
+.page-head h1 { font-size: clamp(40px, 5.4vw, 72px); max-width: 18ch; margin-bottom: 24px; line-height: 1.04; }
+.page-head .lead { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: var(--ink-muted); max-width: 60ch; }
+.meta-row { display: flex; gap: 32px; flex-wrap: wrap; padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+.meta-row .label { color: var(--ink-soft); }
+.meta-row .val { color: var(--ink); margin-left: 8px; }
+
+.legal-layout { display: grid; grid-template-columns: 220px 1fr; gap: 80px; padding: 80px 0 120px; }
+.legal-toc { position: sticky; top: calc(var(--nav-h) + 40px); align-self: start; }
+.legal-toc h4 { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.legal-toc ul { list-style: none; }
+.legal-toc li { margin-bottom: 12px; }
+.legal-toc a { display: block; font-size: 13px; color: var(--ink-muted); text-decoration: none; line-height: 1.45; padding-left: 14px; border-left: 1px solid var(--rule); transition: color 160ms, border-color 160ms; }
+.legal-toc a:hover { color: var(--ink); }
+
+.legal-content section { margin-bottom: 64px; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.legal-content section:last-child { margin-bottom: 0; }
+.legal-content h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 20px; max-width: 22ch; }
+.legal-content .section-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent-ink); letter-spacing: 0.12em; margin-bottom: 12px; display: block; }
+.legal-content p { font-size: 15px; line-height: 1.75; color: var(--ink-muted); max-width: 70ch; margin-bottom: 16px; }
+.legal-content p strong { color: var(--ink); font-weight: 500; }
+.legal-content ul.legal-list { list-style: none; max-width: 70ch; margin: 12px 0 20px; }
+.legal-content ul.legal-list li { font-size: 15px; line-height: 1.7; color: var(--ink-muted); padding-left: 22px; position: relative; margin-bottom: 10px; }
+.legal-content ul.legal-list li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+.legal-content a.inline { color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid rgba(158, 107, 59, 0.4); transition: border-color 160ms; }
+.legal-content a.inline:hover { border-bottom-color: var(--accent); }
+
+.callout {
+  background: var(--surface-soft);
+  border-left: 2px solid var(--accent);
+  padding: 28px 32px;
+  margin: 24px 0;
+  max-width: 70ch;
+}
+.callout p { margin: 0; font-size: 14px; }
+.callout p + p { margin-top: 12px; }
+
+.print-row {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  font-size: 12px; color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  flex-wrap: wrap;
+}
+.print-row a { color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid rgba(158, 107, 59, 0.35); padding-bottom: 2px; }
+
+@media (max-width: 1000px) {
+  .legal-layout { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
+  .legal-toc { position: static; }
+}
+@media print {
+  .nav, .footer, .legal-toc, .print-row, .breadcrumb { display: none; }
+  .legal-layout { grid-template-columns: 1fr; padding: 0; gap: 0; }
+  .page-head { padding-top: 0; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="wordmark" aria-label="EOM Pharmaceuticals — home">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M 20,6 A 14,14 0 0 0 20,34" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><path d="M 20,6 A 14,14 0 0 1 20,34" fill="none" stroke="#9E6B3B" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="1.2" fill="#9E6B3B"/></svg>
+      <span class="wordmark-text">EOM</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li class="desktop-only"><a href="science.html">Science &amp; Pipeline</a></li>
+        <li class="desktop-only"><a href="company.html">Company</a></li>
+        <li class="desktop-only"><a href="news.html">News</a></li>
+        <li class="desktop-only"><a href="investors.html">Investors</a></li>
+      </ul>
+      <a href="investors.html" class="ticker-tag">OTC: IMUC</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEAD -->
+<header class="page-head">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="investors.html">Investors</a> &nbsp;/&nbsp; Safe Harbor</div>
+    <h1 class="display">Safe Harbor &amp; Forward-Looking Statements.</h1>
+    <p class="lead">This page sets out the safe-harbor statement that governs forward-looking statements made on this website, in press releases, and in other communications by EOM Pharmaceutical Holdings, Inc. (OTC: IMUC) and its wholly-owned operating subsidiary, EOM Pharmaceuticals, Inc.</p>
+
+    <div class="meta-row">
+      <div><span class="label">Last updated</span><span class="val">January 7, 2026</span></div>
+      <div><span class="label">Issuer</span><span class="val">EOM Pharmaceutical Holdings, Inc.</span></div>
+      <div><span class="label">Ticker</span><span class="val">OTC: IMUC</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- LEGAL CONTENT -->
+<div class="container">
+  <div class="legal-layout">
+    <aside class="legal-toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ul>
+        <li><a href="#statutory">Statutory basis</a></li>
+        <li><a href="#scope">Scope &amp; identification</a></li>
+        <li><a href="#risk-factors">Risk factors</a></li>
+        <li><a href="#investigational">Investigational status</a></li>
+        <li><a href="#no-update">No duty to update</a></li>
+        <li><a href="#external">External references</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </aside>
+
+    <div class="legal-content">
+
+      <section id="statutory">
+        <span class="section-num">§ 01 — STATUTORY BASIS</span>
+        <h2>Section 27A and Section 21E.</h2>
+        <p>Statements made on this website, in the Company's press releases, and in other public communications may contain <strong>forward-looking statements</strong> within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended. Such statements are intended to be subject to the safe-harbor protections established by those provisions.</p>
+        <p>Forward-looking statements include, without limitation, statements regarding EOM Pharmaceutical Holdings, Inc.'s clinical development plans, anticipated trial design and timing, expected regulatory pathway, future financial condition, business strategy, and the anticipated therapeutic potential of EOM613 and EOM147.</p>
+      </section>
+
+      <section id="scope">
+        <span class="section-num">§ 02 — SCOPE &amp; IDENTIFICATION</span>
+        <h2>How to identify a forward-looking statement.</h2>
+        <p>Forward-looking statements typically use words such as "anticipate," "believe," "estimate," "expect," "intend," "may," "plan," "potential," "project," "should," "will," "would," and similar expressions. The absence of these words does not mean a statement is not forward-looking.</p>
+        <p>Examples of forward-looking statements that may appear on this website or in associated communications include, but are not limited to:</p>
+        <ul class="legal-list">
+          <li>Statements about the planned initiation, design, enrollment, or readout of any future clinical trial of EOM613 or EOM147, including in cancer cachexia, Crohn's disease, retinal vein occlusion, or diabetic retinopathy;</li>
+          <li>Statements about the anticipated timing of nonclinical studies, IND-enabling activities, or regulatory submissions;</li>
+          <li>Statements about the Company's manufacturing plans, including the GMP synthesis of the EOM147 active pharmaceutical ingredient at contracted facilities;</li>
+          <li>Statements about the Company's capital resources, financing strategy, or future capital requirements;</li>
+          <li>Statements about the anticipated therapeutic effect, safety profile, market opportunity, or competitive positioning of any investigational compound.</li>
+        </ul>
+      </section>
+
+      <section id="risk-factors">
+        <span class="section-num">§ 03 — RISK FACTORS</span>
+        <h2>Material risks and uncertainties.</h2>
+        <p>Forward-looking statements are based on management's current expectations and are subject to known and unknown risks, uncertainties, and other factors that may cause actual results, performance, or achievements to differ materially from those expressed or implied. These factors include, but are not limited to:</p>
+        <ul class="legal-list">
+          <li>The uncertainties inherent in clinical development, including the risk that planned trials may not commence on the timeline anticipated, or at all;</li>
+          <li>The risk that preclinical, prior Phase 2, and early-stage clinical results may not be predictive of outcomes in subsequent or larger studies;</li>
+          <li>Regulatory actions or determinations by the U.S. Food and Drug Administration, Health Canada, or other applicable regulatory authorities, including with respect to IND reactivation, study design, and clinical-hold considerations;</li>
+          <li>The Company's ability to raise additional capital on acceptable terms, or at all, and the resulting risk of dilution to existing shareholders;</li>
+          <li>The Company's reliance on contracted manufacturing organizations and other third-party service providers;</li>
+          <li>Competition from third parties developing or marketing therapies for the same indications, including approved anti-VEGF agents in retinal disease;</li>
+          <li>Intellectual-property risks, including the scope and enforceability of patents and the risk of infringement claims;</li>
+          <li>General economic, political, and capital-markets conditions, and the risks and uncertainties described in the Company's filings with the U.S. Securities and Exchange Commission.</li>
+        </ul>
+      </section>
+
+      <section id="investigational">
+        <span class="section-num">§ 04 — INVESTIGATIONAL STATUS</span>
+        <h2>EOM613 and EOM147 are investigational compounds.</h2>
+        <div class="callout">
+          <p><strong>Neither EOM613 nor EOM147 has been approved by the U.S. Food and Drug Administration or any other regulatory authority for any indication.</strong></p>
+          <p>Safety and efficacy have not been established. Published Phase 2 and Phase 1/2a findings are not substitutes for adequate and well-controlled Phase 3 trials and may not be predictive of results in future studies. References to prior clinical observations under the molecule's earlier names — including Reticulose, Product R, AVR118, and OHR118 — are made for historical and bibliographic completeness and do not constitute claims of present clinical utility.</p>
+        </div>
+        <p>Statements describing the mechanism of action, prior clinical observations, or anticipated therapeutic potential of an investigational compound are not, and should not be construed as, statements that the compound is safe, effective, or approved for any use.</p>
+      </section>
+
+      <section id="no-update">
+        <span class="section-num">§ 05 — NO DUTY TO UPDATE</span>
+        <h2>Statements speak only as of the date made.</h2>
+        <p>Readers are cautioned not to place undue reliance on forward-looking statements, which speak only as of the date on which they were made. EOM Pharmaceutical Holdings, Inc. and its subsidiaries undertake no obligation to update, revise, or supplement any forward-looking statement, whether as a result of new information, future events, changed circumstances, or otherwise, except as required by applicable securities law.</p>
+        <p>Information posted on this website or distributed in press releases may be superseded by subsequent disclosures. The most recent disclosure of a given matter, in the Company's most recent SEC filing or press release, controls.</p>
+      </section>
+
+      <section id="external">
+        <span class="section-num">§ 06 — EXTERNAL REFERENCES</span>
+        <h2>Press releases, SEC filings, and PubMed.</h2>
+        <p>Forward-looking statements made in the Company's press releases are governed by the safe-harbor language contained in those releases at the time of issue. SEC filings made by the Company, including periodic reports, contain additional disclosures of risk factors and forward-looking-statement language and should be read together with this page.</p>
+        <p>References to peer-reviewed publications and clinical literature on this website (including links to PubMed and journal pages) are provided for completeness of the scientific record. The Company does not control the content of external sites and is not responsible for material posted there.</p>
+        <p>For SEC filings, see the <a class="inline" href="investors.html">Investors</a> page. For the press-release record, see <a class="inline" href="news.html">News</a>. For peer-reviewed publications, see the <a class="inline" href="science.html#publications">Science &amp; Pipeline</a> page.</p>
+      </section>
+
+      <section id="contact">
+        <span class="section-num">§ 07 — CONTACT</span>
+        <h2>Investor relations.</h2>
+        <p>Questions about this safe-harbor statement, the Company's disclosure practices, or any specific forward-looking statement should be directed to:</p>
+        <p>
+          <strong>EOM Pharmaceutical Holdings, Inc.</strong><br>
+          136 Summit Avenue, Suite 100<br>
+          Montvale, NJ 07645<br>
+          (201) 351-0605<br>
+          <a class="inline" href="mailto:ir@eompharma.com">ir@eompharma.com</a>
+        </p>
+
+        <div class="print-row">
+          <span>Document version 2026.01 · Last reviewed January 7, 2026</span>
+          <a href="javascript:window.print()">Print this page →</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="wordmark">
+          <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M 20,6 A 14,14 0 0 0 20,34" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><path d="M 20,6 A 14,14 0 0 1 20,34" fill="none" stroke="#9E6B3B" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="1.2" fill="#9E6B3B"/></svg>
+          <span class="wordmark-text">EOM</span>
+        </a>
+        <p class="footer-desc">EOM Pharmaceutical Holdings, Inc. is a clinical-stage pharmaceutical holding company. Its wholly-owned operating subsidiary, EOM Pharmaceuticals, Inc., advances EOM613 and EOM147.</p>
+        <address class="footer-addr">136 Summit Avenue, Suite 100<br>Montvale, NJ 07645<br>(201) 351-0605<br><a href="mailto:info@eompharma.com">info@eompharma.com</a></address>
+      </div>
+      <div><h4>Sitemap</h4><ul><li><a href="science.html">Science &amp; Pipeline</a></li><li><a href="company.html">Company</a></li><li><a href="news.html">News</a></li><li><a href="investors.html">Investors</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#" aria-disabled="true" title="Coming soon">Privacy <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li><li><a href="#" aria-disabled="true" title="Coming soon">Terms <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li><li><a href="safe-harbor.html">Safe Harbor</a></li><li><a href="#" aria-disabled="true" title="Coming soon">Accessibility <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li></ul></div>
+      <div>
+        <h4>Follow</h4>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/eompharma" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+          <a href="https://twitter.com/eompharma" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 EOM Pharmaceuticals, Inc., a wholly-owned operating subsidiary of EOM Pharmaceutical Holdings, Inc. (OTC: IMUC).</div>
+      <ul class="footer-bottom-links"><li><a href="safe-harbor.html">Forward-looking statements</a></li><li><a href="company.html#contact">Contact</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Shared: TOC active-on-scroll for pages that have .toc a[href^="#"] */
+(function () {
+  const tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+  if (!tocLinks.length) return;
+
+  const ids = Array.from(tocLinks)
+    .map((a) => a.getAttribute('href').slice(1))
+    .filter(Boolean);
+  const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+  if (!sections.length) return;
+
+  function update() {
+    let current = sections[0].id;
+    const yLine = 160;
+    for (const s of sections) {
+      const t = s.getBoundingClientRect().top;
+      if (t < yLine) current = s.id;
+    }
+    tocLinks.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+
+</script>
+
+</body>
+</html>
