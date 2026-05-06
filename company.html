@@ -8,151 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   EOM Pharmaceuticals — Design Tokens
-   Shared across all pages. Single source of truth.
-   ============================================================ */
-
-:root {
-  /* Ink (neutrals, warm-leaning slate) */
-  --ink: #0F172A;
-  --ink-muted: #334155;
-  --ink-soft: #64748B;
-
-  /* Accent (umber) */
-  --accent: #9E6B3B;        /* primary accent — rules, dots, marks */
-  --accent-ink: #8A5D33;    /* darker for inline text links (WCAG AA on white) */
-  --accent-soft: #C9996B;   /* on dark surfaces only */
-  --accent-tint: rgba(158, 107, 59, 0.12);
-
-  /* Surfaces (warm) */
-  --paper: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-soft: #FDFBF7;  /* warm cream — used for raised sections */
-  --surface-raised: #FDFBF7;/* unified with soft; kept for back-compat */
-
-  /* Rules */
-  --rule: #E7E2D8;          /* warm hairline (slightly warmer than cool slate) */
-  --rule-strong: #CFC8BA;
-
-  /* Focus */
-  --focus-ring: 0 0 0 3px rgba(158, 107, 59, 0.32);
-
-  /* Layout */
-  --max-width: 1280px;
-  --gutter: 32px;
-  --nav-h: 68px;
-
-  /* Motion */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ============================================================
-   Resets & Base
-   ============================================================ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
-body {
-  font-family: 'Inter Tight', system-ui, sans-serif;
-  font-size: 17px; line-height: 1.55;
-  color: var(--ink); background: var(--surface);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Accessible focus for every interactive element */
-a:focus-visible, button:focus-visible,
-input:focus-visible, select:focus-visible, textarea:focus-visible,
-summary:focus-visible, [tabindex]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: 2px;
-}
-
-/* Shared utilities */
-.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
-.display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
-.eyebrow { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-.accent-rule { display: block; width: 64px; height: 2px; background: var(--accent); margin: 32px 0; }
-
-/* ============================================================
-   Shared Nav
-   ============================================================ */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
-  background: rgba(255, 253, 249, 0.88);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--rule);
-  z-index: 100;
-}
-.nav-inner { height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; }
-.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
-.wordmark-text { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; color: var(--ink); }
-.nav-right { display: flex; align-items: center; gap: 32px; }
-.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
-.nav-links a {
-  font-size: 14px; color: var(--ink-muted); text-decoration: none;
-  transition: color 160ms var(--ease); position: relative;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-links a.active { color: var(--ink); }
-.nav-links a.active::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -22px;
-  height: 2px; background: var(--accent);
-}
-.nav-links a.external::after { content: ' ↗'; color: var(--ink-soft); font-size: 11px; margin-left: 2px; position: static; height: auto; background: transparent; }
-.ticker-tag {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-  color: var(--ink-soft); padding: 4px 10px;
-  border: 1px solid var(--rule-strong); border-radius: 2px;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  transition: border-color 160ms var(--ease), color 160ms var(--ease);
-}
-.ticker-tag:hover { color: var(--ink); border-color: var(--ink-soft); }
-
-/* ============================================================
-   Shared Footer
-   ============================================================ */
-.footer { background: var(--surface); padding: 80px 0 36px; border-top: 1px solid var(--rule); }
-.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 64px; }
-.footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
-.footer .wordmark { margin-bottom: 18px; }
-.footer .wordmark-text { font-size: 24px; }
-.footer-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; max-width: 34ch; margin-bottom: 24px; }
-.footer-addr { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-style: normal; }
-.footer-addr a { color: var(--ink-soft); text-decoration: none; }
-.footer-addr a:hover { color: var(--accent-ink); }
-.footer ul { list-style: none; }
-.footer li { margin-bottom: 11px; font-size: 14px; }
-.footer a { color: var(--ink-muted); text-decoration: none; transition: color 160ms var(--ease); }
-.footer a:hover { color: var(--accent-ink); }
-.footer-bottom { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
-.footer-bottom-links { display: flex; gap: 28px; list-style: none; }
-.footer-social { display: flex; gap: 12px; margin-top: 8px; }
-.footer-social a {
-  width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  color: var(--ink-muted); transition: all 200ms var(--ease);
-}
-.footer-social a:hover { color: var(--accent-ink); border-color: var(--accent); }
-.footer-social svg { width: 15px; height: 15px; }
-
-@media (max-width: 900px) {
-  :root { --gutter: 24px; }
-  .nav-links .desktop-only { display: none; }
-  .nav-right { gap: 16px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .footer-grid > *:first-child { grid-column: 1 / -1; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 540px) {
-  .nav-links { display: none; }
-}
-
-</style>
+<link rel="stylesheet" href="assets/tokens.css">
 <style>
 .page-head { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 72px; border-bottom: 1px solid var(--rule); }
 .breadcrumb { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 32px; }
@@ -195,8 +51,23 @@ summary:focus-visible, [tabindex]:focus-visible {
 .corp-connector { width: 1px; height: 24px; background: var(--rule-strong); margin-left: 40px; }
 .corp-child { margin-left: 40px; border-left: 2px solid var(--accent); }
 
+/* VALUES */
+.values { padding: 112px 0; background: var(--surface-soft); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.values-head { margin-bottom: 64px; }
+.values-head h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin-top: 16px; max-width: 20ch; }
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.value-card { padding: 36px 32px 40px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); position: relative; }
+.value-card::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent) 0%, transparent 60%); }
+.value-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 20px; }
+.value-card h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 14px; }
+.value-card p { font-size: 15px; line-height: 1.65; color: var(--ink-muted); margin: 0; max-width: 32ch; }
+@media (max-width: 900px) {
+  .values { padding: 72px 0; }
+  .values-grid { grid-template-columns: 1fr; }
+}
+
 /* LEADERSHIP */
-.leadership { padding: 112px 0; background: var(--surface-soft); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.leadership { padding: 112px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .leadership-head { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: end; margin-bottom: 64px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
 .leadership-head h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin-top: 20px; }
 .leadership-head p { color: var(--ink-muted); font-size: 16px; line-height: 1.6; max-width: 48ch; }
@@ -247,6 +118,17 @@ summary:focus-visible, [tabindex]:focus-visible {
   .page-head { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 48px; }
 }
 </style>
+<template id="__bundler_thumbnail" data-bg-color="#FBF8F3">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="200" fill="#FBF8F3"/>
+    <g transform="translate(100,100)">
+      <path d="M 0,-40 A 40,40 0 0 0 0,40" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 0,-40 A 40,40 0 0 1 0,40" fill="none" stroke="#9E6B3B" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2" fill="#9E6B3B"/>
+    </g>
+    <text x="100" y="170" font-family="Georgia,serif" font-size="14" fill="#0F172A" text-anchor="middle" letter-spacing="2">EOM</text>
+  </svg>
+</template>
 </head>
 <body>
 
@@ -341,6 +223,33 @@ summary:focus-visible, [tabindex]:focus-visible {
   </div>
 </section>
 
+<!-- VALUES -->
+<section class="values">
+  <div class="container">
+    <div class="values-head">
+      <div class="eyebrow">Our values</div>
+      <h2 class="display">What drives us.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-num">01</div>
+        <h3>Power science</h3>
+        <p>We power science to drive breakthroughs — advancing the molecules and clinical evidence that could change outcomes for patients with no good options.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02</div>
+        <h3>Strive relentlessly</h3>
+        <p>We strive relentlessly to achieve our goals — operating with discipline and urgency across every aspect of development, from bench to regulatory strategy.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03</div>
+        <h3>Support each other and humankind</h3>
+        <p>We support each other and humankind to reach our highest potential as a force for good — recognizing that every patient treated is a life restored.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- LEADERSHIP -->
 <section class="leadership">
   <div class="container">
@@ -350,39 +259,67 @@ summary:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="leaders">
       <article class="leader">
-        <div class="leader-photo"><span class="initials">EG</span></div>
+        <div class="leader-photo">
+          <span class="initials">EG</span>
+          <img src="https://eompharma.com/wp-content/uploads/2021/01/eli-goldberger-photo.jpg"
+               alt="Eli Goldberger"
+               onerror="this.style.display='none'"
+               onload="this.previousElementSibling.style.display='none'"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
+        </div>
         <div>
-          <div class="leader-role">Founder, Chairman &amp; Chief Executive Officer</div>
+          <div class="leader-role">Founder, Chairman &amp; Chief Operating Officer</div>
           <h3 class="leader-name">Eli Goldberger</h3>
           <div class="leader-title">EOM Pharmaceutical Holdings, Inc.</div>
-          <p class="leader-bio">Eli Goldberger is Founder, Chairman and Chief Executive Officer of EOM Pharmaceutical Holdings, and a successful entrepreneur, focusing on advancing innovations in pharmaceuticals, women's health and energy. He is also the founder of Preprogen LLC, a company dedicated to improving global healthcare for women, and currently serves on the Board of Directors of Universal Energy Corp. Formerly, Mr. Goldberger was Founder &amp; CEO of Payday Solutions, a regional payroll and human capital management company.</p>
+          <p class="leader-bio">Eli Goldberger is the Founder, Chairman and Chief Operating Officer of EOM Pharmaceutical Holdings, and a successful entrepreneur focusing on advancing innovations in pharmaceuticals, women's health, and energy. He is also the Founder and CEO of Preprogen LLC, a privately held women's health company with the first-and-only, non-invasive, at-home gynecologic cancer cell collection screening kit, PadKit™. He currently serves on the Board of Directors of Universal Energy Corp. Formerly, Mr. Goldberger was Founder &amp; CEO of Payday Solutions, a regional payroll and human capital management company.</p>
         </div>
       </article>
       <article class="leader">
-        <div class="leader-photo"><span class="initials">IT</span></div>
+        <div class="leader-photo">
+          <span class="initials">IT</span>
+          <img src="https://eompharma.com/wp-content/uploads/2021/01/dr-irach-taraporewala-photo.jpg"
+               alt="Dr. Irach B. Taraporewala"
+               onerror="this.style.display='none'"
+               onload="this.previousElementSibling.style.display='none'"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
+        </div>
         <div>
-          <div class="leader-role">Chief Executive Officer</div>
+          <div class="leader-role">Chief Executive Officer &amp; Director</div>
           <h3 class="leader-name">Dr. Irach B. Taraporewala, Ph.D.</h3>
           <div class="leader-title">EOM Pharmaceuticals, Inc. (operating subsidiary)</div>
-          <p class="leader-bio">Highly seasoned pharmaceutical executive with over 25 years of experience in drug development and regulatory strategy. Dr. Taraporewala has multiple accomplishments in drug discovery, development and delivery, pharmaceutical formulations, medical devices, radiopharmaceuticals, DNA diagnostics and pharmaceutical regulatory affairs across ophthalmology, cancer, inflammation, immunology, endocrine, CNS, infectious disease, malaria and cachexia. Prior to EOM, he was the founder, CEO, President, and Board member of OHR Pharmaceutical, which he grew from a small OTC company into a NASDAQ-listed clinical-stage biopharmaceutical valued over $200M. During his earlier tenure at Advanced Viral Research Corp., he led the chemistry and manufacturing teams in the development of the current processes for the formulation, manufacture and testing of EOM613. Dr. Taraporewala earned his Bachelor's and Master's degrees in Chemistry and Microbiology from the University of Bombay, India, and a Ph.D. in Medicinal Chemistry from the Philadelphia College of Pharmacy.</p>
+          <p class="leader-bio">Highly seasoned pharmaceutical executive with over 25 years of experience in drug development and regulatory strategy across ophthalmology, cancer, inflammation, immunology, endocrine, CNS, infectious disease, malaria, and cachexia. Prior to EOM, Dr. Taraporewala was the founder, CEO, President, and Board member of OHR Pharmaceutical. During his 5-year tenure at OHR, he acquired the antiangiogenic steroid compound squalamine, formulated it as an eye drop, and led development from the lab bench into successful Phase II clinical trials in cancer cachexia, macular degeneration, retinal vein occlusions, and macular edema, culminating in OHR's listing on NASDAQ. He also co-founded DepYmed, Inc., a joint venture oncology company in partnership with Cold Spring Harbor Laboratory. During his earlier tenure at Advanced Viral Research Corp., he led the chemistry and manufacturing teams in development of the current processes for formulation, manufacture, and testing of EOM613. Dr. Taraporewala earned his Bachelor's and Master's degrees in Chemistry and Microbiology from the University of Bombay, India, and a Ph.D. in Medicinal Chemistry from the Philadelphia College of Pharmacy, followed by postdoctoral research at the University of Texas at Austin, the University of Minnesota, and the Southwest Foundation for Biomedical Research.</p>
         </div>
       </article>
       <article class="leader">
-        <div class="leader-photo"><span class="initials">SH</span></div>
+        <div class="leader-photo">
+          <span class="initials">SH</span>
+          <img src="https://eompharma.com/wp-content/uploads/2021/01/dr-shalom-z-hirschman-photo.jpg"
+               alt="Dr. Shalom Z. Hirschman"
+               onerror="this.style.display='none'"
+               onload="this.previousElementSibling.style.display='none'"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
+        </div>
         <div>
           <div class="leader-role">Co-Founder, Chief Scientific Officer &amp; Medical Director</div>
           <h3 class="leader-name">Dr. Shalom Z. Hirschman, M.D.</h3>
           <div class="leader-title">Inventor of EOM613</div>
-          <p class="leader-bio">Dr. Shalom Z. Hirschman is the Co-founder, Chief Scientific Officer and Medical Director of EOM Pharmaceuticals. An academic physician, research scientist, educator, and biotechnology entrepreneur with a long and illustrious career. A graduate of the Albert Einstein College of Medicine, Dr. Hirschman served as intern and resident at The Massachusetts General Hospital of Harvard Medical School, followed by years of molecular biology research at the National Institutes of Health. He joined the founding faculty of The Mount Sinai School of Medicine where he was appointed Director of the Division of Infectious Diseases and Professor of Medicine, later serving as vice-chairman of the Department of Medicine. After three decades at Mount Sinai, he joined Advanced Viral Research Corp. as CEO, President, and Chief Scientific Officer, where he created a new type of peptide-based drug, built an FDA-approved manufacturing facility, and brought the drug into clinical trials. He is one of the three founders of Touro College and the Touro University System.</p>
+          <p class="leader-bio">Dr. Shalom Z. Hirschman is the Co-founder, Chief Scientific Officer and Medical Director of EOM Pharmaceuticals, with a long career as an academic physician, research scientist, educator, and biotechnology entrepreneur. A graduate of the Albert Einstein College of Medicine, Dr. Hirschman served as intern and resident at The Massachusetts General Hospital of Harvard Medical School (1961–1963), followed by research in molecular biology at the National Institutes of Health (1963–1969). He joined the founding faculty of The Mount Sinai School of Medicine, where he was appointed Director of the Division of Infectious Diseases and Professor of Medicine, later serving as Vice-Chairman of the Department of Medicine. After three decades at Mount Sinai, he joined Advanced Viral Research Corp. as CEO, President, and Chief Scientific Officer, where he created a new type of peptide-based drug, built an FDA-approved manufacturing facility, and brought the drug into clinical trials. He was the founder of Xtramedics (forerunner of QuantRx), and is one of the three founders of Touro College and the Touro University System. He initiated and negotiated the purchase of New York Medical College by Touro College.</p>
         </div>
       </article>
       <article class="leader">
-        <div class="leader-photo"><span class="initials">WD</span></div>
+        <div class="leader-photo">
+          <span class="initials">WD</span>
+          <img src="https://eompharma.com/wp-content/uploads/2021/01/wayne-danson-photo.jpg"
+               alt="Wayne I. Danson"
+               onerror="this.style.display='none'"
+               onload="this.previousElementSibling.style.display='none'"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
+        </div>
         <div>
           <div class="leader-role">Chief Financial Officer &amp; Treasurer</div>
           <h3 class="leader-name">Wayne I. Danson, CPA</h3>
           <div class="leader-title">EOM Pharmaceutical Holdings, Inc.</div>
-          <p class="leader-bio">Wayne I. Danson, CPA, is the Chief Financial Officer and Treasurer of EOM Pharmaceuticals. He has over 35 years of experience in international and corporate taxation, financial advisory services including investment banking and mergers and acquisitions, business strategy, corporate finance, tax structuring, turnaround consulting, and entrepreneurship. Prior to EOM, Mr. Danson co-founded JDAP Capital Advisors, LLC, and founded Encompass Group Affiliates, Inc., a publicly traded logistics organization that he grew to over $100 million in sales as President, CEO, and Chairman. Since 1999 he has been President and CEO of Danson Partners, LLC. Earlier, he held partnership and leadership positions with PricewaterhouseCoopers and Ernst &amp; Young as a Managing Tax Partner. He is currently the lead Independent Board Member and Audit Committee Chair of Optigenex, Inc. He graduated with honors from Bernard M. Baruch College with a BBA in Accounting and is a CPA and member of the American Institute and New York State Societies of Certified Public Accountants.</p>
+          <p class="leader-bio">Wayne I. Danson, CPA, is the Chief Financial Officer and Treasurer of EOM Pharmaceuticals, responsible for financial operations including planning and analysis, capital markets, investor relations, accounting, tax, and treasury. He has over 35 years of experience in financial leadership and management. He was most recently President and CEO of Danson Partners, LLC, a financial advisory and business consulting firm specializing in finance, M&amp;A, business strategy, interim CEO/CFO, turnaround consulting, and tax services, which he founded in 1999. He was also President, CEO, and Chairman of Encompass Group Affiliates, Inc., a publicly traded logistics organization he grew to over $100 million in sales. Earlier, he held partner and managing director roles at PricewaterhouseCoopers and Ernst &amp; Young as a Managing Tax Partner. He serves as Chairman of the Board of The chILD Foundation, a charitable organization dedicated to developing cures for children's interstitial and diffused lung diseases. He graduated with honors from Bernard M. Baruch College with a BBA in Accounting and is a member of the American Institute and New York State Societies of Certified Public Accountants.</p>
         </div>
       </article>
     </div>
@@ -417,7 +354,7 @@ summary:focus-visible, [tabindex]:focus-visible {
         <div class="leader-role">Chair, Scientific Advisory Board</div>
         <h3 class="leader-name">Dr. Frank L. Douglas, Ph.D., M.D.</h3>
         <div class="leader-title">Former EVP R&amp;D and Board of Management Member, Aventis SA (now Sanofi)</div>
-        <p class="leader-bio">Award-winning industry veteran with more than three decades of experience in healthcare, pharmaceuticals, and entrepreneurship. Former Member of the Board of Management and Executive Vice President for Research, Development and Regulatory Affairs at Aventis SA (now Sanofi SA), where his teams led the development and marketing approval of many drugs, including billion-dollar brands <strong>Allegra®, Lantus®, and Taxotere®</strong>. Dr. Douglas has held academic positions including Professor of the Practice at the MIT Sloan School of Management, the Harvard-MIT Health Sciences and Technology Program, and the MIT Department of Biomedical Engineering. He was founder and first executive director of the MIT Center for Biomedical Innovation. Recipient of the Weill Cornell Medical College Alumni Special Achievement Award (2016) and the NOBCChE Lifetime Achievement Award (2002). He holds a BS in Chemistry from Lehigh University, and a Ph.D. in Physical Chemistry and an M.D. from Cornell University.</p>
+        <p class="leader-bio">Award-winning industry veteran with more than three decades of experience in healthcare, pharmaceuticals, and entrepreneurship. Dr. Douglas served as SVP and head of research at Ciba-Geigy (later Novartis), then EVP and global head of R&amp;D and regulatory affairs at Marion Merrill Dow, and subsequently as Member of the Board of Management and EVP for Research, Development and Regulatory Affairs at Aventis SA (now Sanofi SA). His teams led the development and market introduction of more than 20 drugs, including billion-dollar brands <strong>Allegra®, Lantus®, and Taxotere®</strong>, as well as Actonel, Anzemet, and Exubera. He has held academic positions including Professor of the Practice at the MIT Sloan School of Management, the Harvard-MIT Health Sciences and Technology Program, and the MIT Department of Biomedical Engineering, and was the founder and first executive director of the MIT Center for Biomedical Innovation. He was also a member of the FDA Scientific Advisory Board. Dr. Douglas holds a BS (cum laude) in Chemistry from Lehigh University, a Ph.D. in Physical Chemistry and M.D. from Cornell University, and completed his internship and residency in Internal Medicine at Johns Hopkins Medical Institution and a Fellowship in Neuroendocrinology at NIH. Recipient of the Weill Cornell Medical College Alumni Special Achievement Award (2016) and the NOBCChE Lifetime Achievement Award (2002). He currently serves as CEO of Safe Haven Dialogues LLC and as a board member of the Diaspora Human Genomics Institute at Meharry Medical College.</p>
       </div>
     </article>
     <p style="font-size:13px; color:var(--ink-soft); margin-top:32px; max-width:60ch;">Additional Scientific Advisory Board members to be announced.</p>
