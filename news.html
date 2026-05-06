@@ -8,151 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   EOM Pharmaceuticals — Design Tokens
-   Shared across all pages. Single source of truth.
-   ============================================================ */
-
-:root {
-  /* Ink (neutrals, warm-leaning slate) */
-  --ink: #0F172A;
-  --ink-muted: #334155;
-  --ink-soft: #64748B;
-
-  /* Accent (umber) */
-  --accent: #9E6B3B;        /* primary accent — rules, dots, marks */
-  --accent-ink: #8A5D33;    /* darker for inline text links (WCAG AA on white) */
-  --accent-soft: #C9996B;   /* on dark surfaces only */
-  --accent-tint: rgba(158, 107, 59, 0.12);
-
-  /* Surfaces (warm) */
-  --paper: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-soft: #FDFBF7;  /* warm cream — used for raised sections */
-  --surface-raised: #FDFBF7;/* unified with soft; kept for back-compat */
-
-  /* Rules */
-  --rule: #E7E2D8;          /* warm hairline (slightly warmer than cool slate) */
-  --rule-strong: #CFC8BA;
-
-  /* Focus */
-  --focus-ring: 0 0 0 3px rgba(158, 107, 59, 0.32);
-
-  /* Layout */
-  --max-width: 1280px;
-  --gutter: 32px;
-  --nav-h: 68px;
-
-  /* Motion */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ============================================================
-   Resets & Base
-   ============================================================ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
-body {
-  font-family: 'Inter Tight', system-ui, sans-serif;
-  font-size: 17px; line-height: 1.55;
-  color: var(--ink); background: var(--surface);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Accessible focus for every interactive element */
-a:focus-visible, button:focus-visible,
-input:focus-visible, select:focus-visible, textarea:focus-visible,
-summary:focus-visible, [tabindex]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: 2px;
-}
-
-/* Shared utilities */
-.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
-.display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
-.eyebrow { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-.accent-rule { display: block; width: 64px; height: 2px; background: var(--accent); margin: 32px 0; }
-
-/* ============================================================
-   Shared Nav
-   ============================================================ */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
-  background: rgba(255, 253, 249, 0.88);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--rule);
-  z-index: 100;
-}
-.nav-inner { height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; }
-.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
-.wordmark-text { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; color: var(--ink); }
-.nav-right { display: flex; align-items: center; gap: 32px; }
-.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
-.nav-links a {
-  font-size: 14px; color: var(--ink-muted); text-decoration: none;
-  transition: color 160ms var(--ease); position: relative;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-links a.active { color: var(--ink); }
-.nav-links a.active::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -22px;
-  height: 2px; background: var(--accent);
-}
-.nav-links a.external::after { content: ' ↗'; color: var(--ink-soft); font-size: 11px; margin-left: 2px; position: static; height: auto; background: transparent; }
-.ticker-tag {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-  color: var(--ink-soft); padding: 4px 10px;
-  border: 1px solid var(--rule-strong); border-radius: 2px;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  transition: border-color 160ms var(--ease), color 160ms var(--ease);
-}
-.ticker-tag:hover { color: var(--ink); border-color: var(--ink-soft); }
-
-/* ============================================================
-   Shared Footer
-   ============================================================ */
-.footer { background: var(--surface); padding: 80px 0 36px; border-top: 1px solid var(--rule); }
-.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 64px; }
-.footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
-.footer .wordmark { margin-bottom: 18px; }
-.footer .wordmark-text { font-size: 24px; }
-.footer-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; max-width: 34ch; margin-bottom: 24px; }
-.footer-addr { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-style: normal; }
-.footer-addr a { color: var(--ink-soft); text-decoration: none; }
-.footer-addr a:hover { color: var(--accent-ink); }
-.footer ul { list-style: none; }
-.footer li { margin-bottom: 11px; font-size: 14px; }
-.footer a { color: var(--ink-muted); text-decoration: none; transition: color 160ms var(--ease); }
-.footer a:hover { color: var(--accent-ink); }
-.footer-bottom { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
-.footer-bottom-links { display: flex; gap: 28px; list-style: none; }
-.footer-social { display: flex; gap: 12px; margin-top: 8px; }
-.footer-social a {
-  width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  color: var(--ink-muted); transition: all 200ms var(--ease);
-}
-.footer-social a:hover { color: var(--accent-ink); border-color: var(--accent); }
-.footer-social svg { width: 15px; height: 15px; }
-
-@media (max-width: 900px) {
-  :root { --gutter: 24px; }
-  .nav-links .desktop-only { display: none; }
-  .nav-right { gap: 16px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .footer-grid > *:first-child { grid-column: 1 / -1; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 540px) {
-  .nav-links { display: none; }
-}
-
-</style>
+<link rel="stylesheet" href="assets/tokens.css">
 <style>
 .page-head { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 56px; border-bottom: 1px solid var(--rule); }
 .breadcrumb { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 32px; }
@@ -254,6 +110,17 @@ summary:focus-visible, [tabindex]:focus-visible {
   .media-kit-contact { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
 }
 </style>
+<template id="__bundler_thumbnail" data-bg-color="#FBF8F3">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="200" fill="#FBF8F3"/>
+    <g transform="translate(100,100)">
+      <path d="M 0,-40 A 40,40 0 0 0 0,40" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 0,-40 A 40,40 0 0 1 0,40" fill="none" stroke="#9E6B3B" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2" fill="#9E6B3B"/>
+    </g>
+    <text x="100" y="170" font-family="Georgia,serif" font-size="14" fill="#0F172A" text-anchor="middle" letter-spacing="2">EOM</text>
+  </svg>
+</template>
 </head>
 <body>
 
@@ -298,7 +165,7 @@ summary:focus-visible, [tabindex]:focus-visible {
         <button class="filter-btn" data-filter="corporate" aria-label="Filter by corporate releases">Corporate</button>
         <button class="filter-btn" data-filter="regulatory" aria-label="Filter by regulatory releases">Regulatory</button>
       </div>
-      <div class="sort-meta">Newest first · 5 releases</div>
+      <div class="sort-meta">Newest first · 12 releases</div>
     </div>
   </div>
 </div>
@@ -340,7 +207,28 @@ summary:focus-visible, [tabindex]:focus-visible {
         <p>The R1: RESCUE study indicated <strong>marked beneficial reductions of the soluble IL-2 receptor (sIL-2R) cytokine levels</strong> in treated patients, with a concomitant mitigation of the release of the pro-inflammatory cytokine TNF-α. The Company believes these findings are consistent with EOM613's hypothesized dynamically dual-acting mechanism.</p>
         <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · COVID-19 · cytokines</span></div>
       </div>
-      <div class="release-cta"><a href="#">Read release →</a></div>
+      <div class="release-cta"><a href="http://eompharma.com/wp-content/uploads/2023/11/EOM-Pharmaceutical-Holdings-PR_Update_Nov-7-2023-Final.pdf" target="_blank" rel="noopener">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="clinical">
+      <div class="release-date">Sep 6, 2023<span class="tag">CLINICAL</span></div>
+      <div class="release-body">
+        <h3><a href="https://www.prnewswire.com/news-releases/eom-pharmaceutical-holdings-announces-topline-results-of-its-covid-19-clinical-trial-of-eom613-in-brazil-301918019.html" target="_blank" rel="noopener">EOM Pharmaceutical Holdings Announces Topline Results of its COVID-19 Clinical Trial of EOM613 in Brazil</a></h3>
+        <p>EOM Pharmaceutical Holdings completed its exploratory Phase 1/2a RESCUE clinical trial (NCT05212532) evaluating subcutaneous EOM613 in 23 hospitalized COVID-19 patients in Brazil — 5 non-ICU and 18 ICU patients requiring mechanical ventilation. EOM613 was well-tolerated at all dose levels.</p>
+        <p>Results indicate EOM613 treatment mitigated cytokine release in patients with COVID-19 pulmonary vascular inflammation. <strong>Statistically significant beneficial reductions of sIL-2R and IL-10</strong> cytokine levels were observed, consistent with the drug's hypothesized dynamically dual-acting mechanism of action.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>PR Newswire</span><span>Tags: EOM613 · COVID-19 · Brazil · R1:RESCUE · Phase 1/2a · cytokines</span></div>
+      </div>
+      <div class="release-cta"><a href="https://www.prnewswire.com/news-releases/eom-pharmaceutical-holdings-announces-topline-results-of-its-covid-19-clinical-trial-of-eom613-in-brazil-301918019.html" target="_blank" rel="noopener">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="corporate">
+      <div class="release-date">Nov 10, 2022<span class="tag">CORPORATE</span></div>
+      <div class="release-body">
+        <h3><a href="https://www.prnewswire.com/news-releases/eom-pharmaceutical-holdings-inc-announces-name-change-from-immunocellular-therapeutics-ltd-301674449.html" target="_blank" rel="noopener">EOM Pharmaceutical Holdings, Inc. Announces Name Change from ImmunoCellular Therapeutics, Ltd.</a></h3>
+        <p>The Company announced that its name had been formally changed to <strong>EOM Pharmaceutical Holdings, Inc.</strong> from ImmunoCellular Therapeutics, Ltd. The ticker symbol IMUC on OTC Markets is unchanged. The name change reflects the company's full alignment with EOM Pharmaceuticals, Inc., its operating subsidiary, and the EOM613 and EOM147 pipeline.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>PR Newswire</span><span>Tags: corporate · name change · OTC: IMUC</span></div>
+      </div>
+      <div class="release-cta"><a href="https://www.prnewswire.com/news-releases/eom-pharmaceutical-holdings-inc-announces-name-change-from-immunocellular-therapeutics-ltd-301674449.html" target="_blank" rel="noopener">Read release →</a></div>
     </article>
 
     <article class="release" data-category="corporate">
@@ -353,14 +241,44 @@ summary:focus-visible, [tabindex]:focus-visible {
       <div class="release-cta"><a href="#">Read release →</a></div>
     </article>
 
+    <article class="release" data-category="corporate">
+      <div class="release-date">Dec 2, 2021<span class="tag">CORPORATE</span></div>
+      <div class="release-body">
+        <h3><a href="https://www.prnewswire.com/news-releases/eom-pharmaceuticals-inc-and-immunocellular-therapeutics-ltd-announce-entry-into-and-close-of-definitive-merger-agreement-301436195.html" target="_blank" rel="noopener">EOM Pharmaceuticals, Inc. and ImmunoCellular Therapeutics, Ltd. Announce Entry Into and Close of Definitive Merger Agreement</a></h3>
+        <p>EOM Pharmaceuticals, Inc. and ImmunoCellular Therapeutics, Ltd. announced the entry into and simultaneous closing of a definitive merger agreement. Post-merger, former EOM equity holders own approximately <strong>96.5% of the combined company</strong> on a fully diluted basis. The combined entity continues to trade on OTC Markets under the ticker symbol IMUC and advances both EOM613 and EOM147.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>PR Newswire</span><span>Tags: merger · ImmunoCellular · OTC: IMUC · corporate</span></div>
+      </div>
+      <div class="release-cta"><a href="https://www.prnewswire.com/news-releases/eom-pharmaceuticals-inc-and-immunocellular-therapeutics-ltd-announce-entry-into-and-close-of-definitive-merger-agreement-301436195.html" target="_blank" rel="noopener">Read release →</a></div>
+    </article>
+
     <article class="release" data-category="clinical">
       <div class="release-date">Oct 3, 2021<span class="tag">CLINICAL</span></div>
       <div class="release-body">
         <h3><a href="#">EOM Pharmaceutical Holdings Initiates Enrollment in R1: RESCUE Phase 1/2a Study of EOM613 in Hospitalized COVID-19</a></h3>
-        <p>The Company announced initiation of enrollment in the R1: RESCUE Phase 1/2a study evaluating subcutaneous EOM613 in hospitalized patients with moderate-to-severe COVID-19. Primary endpoints include safety and tolerability, with exploratory cytokine endpoints.</p>
-        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · COVID-19 · clinical trial</span></div>
+        <p>The Company announced initiation of enrollment in the R1: RESCUE Phase 1/2a study (NCT05212532) evaluating subcutaneous EOM613 in hospitalized patients with moderate-to-severe COVID-19. The study enrolled ICU and non-ICU cohorts, with primary endpoints of safety and tolerability and exploratory cytokine endpoints.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · COVID-19 · clinical trial · R1:RESCUE</span></div>
       </div>
       <div class="release-cta"><a href="#">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="corporate">
+      <div class="release-date">Jul 22, 2021<span class="tag">CORPORATE</span></div>
+      <div class="release-body">
+        <h3><a href="http://eompharma.com/wp-content/uploads/2021/07/EOM_Frank_Scientific_Advisor_Announcement_07.22.21.pdf" target="_blank" rel="noopener">EOM Pharmaceuticals Appoints Drug Development Veteran Dr. Frank L. Douglas as Chair of Scientific Advisory Board</a></h3>
+        <p>EOM Pharmaceuticals appointed <strong>Dr. Frank L. Douglas, Ph.D., M.D.</strong> as Chair of its newly formed Scientific Advisory Board. Dr. Douglas is a 30+ year pharma veteran and former EVP R&amp;D and Board of Management Member at Aventis SA (now Sanofi), where his teams achieved marketing approval of Allegra®, Lantus®, and Taxotere®. He has held academic positions at MIT Sloan, Harvard-MIT HST, and MIT Biomedical Engineering, and was founding executive director of the MIT Center for Biomedical Innovation.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>Press release</span><span>Tags: SAB · Dr. Frank Douglas · advisory board</span></div>
+      </div>
+      <div class="release-cta"><a href="http://eompharma.com/wp-content/uploads/2021/07/EOM_Frank_Scientific_Advisor_Announcement_07.22.21.pdf" target="_blank" rel="noopener">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="clinical">
+      <div class="release-date">Aug 24, 2021<span class="tag">CLINICAL</span></div>
+      <div class="release-body">
+        <h3><a href="https://www.prnewswire.com/news-releases/eom-pharmaceuticals-announces-first-patients-dosed-in-r1-rescue-phase-12a-open-label-trial-evaluating-eom613-in-hospitalized-covid-19-patients-with-severe-symptoms-in-brazil-301361540.html" target="_blank" rel="noopener">EOM Pharmaceuticals Announces First Patients Dosed in R1: RESCUE Phase 1/2a Open-Label Trial of EOM613 in Hospitalized COVID-19 Patients in Brazil</a></h3>
+        <p>EOM Pharmaceuticals announced that the first patients had been dosed in the R1: RESCUE Phase 1/2a open-label clinical trial evaluating subcutaneous <strong>EOM613</strong> in hospitalized COVID-19 patients with severe symptoms in Brazil. The trial, conducted under an IND with the Brazilian regulatory authority, marks EOM613's first human dosing under the Company's ownership and first clinical study in a COVID-19 patient population.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>PR Newswire</span><span>Tags: EOM613 · R1:RESCUE · first patient dosed · Brazil · Phase 1/2a</span></div>
+      </div>
+      <div class="release-cta"><a href="https://www.prnewswire.com/news-releases/eom-pharmaceuticals-announces-first-patients-dosed-in-r1-rescue-phase-12a-open-label-trial-evaluating-eom613-in-hospitalized-covid-19-patients-with-severe-symptoms-in-brazil-301361540.html" target="_blank" rel="noopener">Read release →</a></div>
     </article>
 
     <article class="release" data-category="regulatory">
@@ -371,6 +289,26 @@ summary:focus-visible, [tabindex]:focus-visible {
         <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · IND · FDA</span></div>
       </div>
       <div class="release-cta"><a href="#">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="corporate">
+      <div class="release-date">Dec 17, 2020<span class="tag">CORPORATE</span></div>
+      <div class="release-body">
+        <h3><a href="http://eompharma.com/wp-content/uploads/2020/12/EOM-Pharma-CFO-Announcement-Press-Release-12.17.20-FINAL.pdf" target="_blank" rel="noopener">EOM Pharmaceuticals Appoints Business Veteran Wayne I. Danson as Chief Financial Officer and Treasurer</a></h3>
+        <p>EOM Pharmaceuticals appointed <strong>Wayne I. Danson, CPA</strong> as Chief Financial Officer and Treasurer. Mr. Danson brings over 35 years of experience in financial leadership, mergers and acquisitions, business strategy, and turnaround consulting. He previously founded Danson Partners, LLC (1999), led Encompass Group Affiliates, Inc. as President, CEO, and Chairman, and held partner and managing director roles at PricewaterhouseCoopers and Ernst &amp; Young.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>Business Wire</span><span>Tags: management · CFO · Wayne Danson</span></div>
+      </div>
+      <div class="release-cta"><a href="http://eompharma.com/wp-content/uploads/2020/12/EOM-Pharma-CFO-Announcement-Press-Release-12.17.20-FINAL.pdf" target="_blank" rel="noopener">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="regulatory">
+      <div class="release-date">Dec 23, 2020<span class="tag">REGULATORY</span></div>
+      <div class="release-body">
+        <h3><a href="http://eompharma.com/wp-content/uploads/2020/12/EOM613_Pre-IND_Release_ARDS-12.23.20_final.pdf" target="_blank" rel="noopener">EOM Pharmaceuticals Announces Pre-IND Meeting Request With U.S. FDA for Phase 2 Trial of EOM613 in COVID-19</a></h3>
+        <p>EOM Pharmaceuticals announced its pre-Investigational New Drug (pre-IND) meeting request with the U.S. Food and Drug Administration to evaluate plans for a <strong>Phase 2 clinical trial</strong> of EOM613 in patients with COVID-19. The meeting request covers the Company's regulatory strategy and proposed clinical design for EOM613's broad-spectrum immunomodulatory mechanism in the COVID-19 pulmonary inflammation setting.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>Business Wire</span><span>Tags: EOM613 · pre-IND · FDA · COVID-19</span></div>
+      </div>
+      <div class="release-cta"><a href="http://eompharma.com/wp-content/uploads/2020/12/EOM613_Pre-IND_Release_ARDS-12.23.20_final.pdf" target="_blank" rel="noopener">Read release →</a></div>
     </article>
 
   </div>
