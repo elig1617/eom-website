@@ -8,151 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   EOM Pharmaceuticals — Design Tokens
-   Shared across all pages. Single source of truth.
-   ============================================================ */
-
-:root {
-  /* Ink (neutrals, warm-leaning slate) */
-  --ink: #0F172A;
-  --ink-muted: #334155;
-  --ink-soft: #64748B;
-
-  /* Accent (umber) */
-  --accent: #9E6B3B;        /* primary accent — rules, dots, marks */
-  --accent-ink: #8A5D33;    /* darker for inline text links (WCAG AA on white) */
-  --accent-soft: #C9996B;   /* on dark surfaces only */
-  --accent-tint: rgba(158, 107, 59, 0.12);
-
-  /* Surfaces (warm) */
-  --paper: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-soft: #FDFBF7;  /* warm cream — used for raised sections */
-  --surface-raised: #FDFBF7;/* unified with soft; kept for back-compat */
-
-  /* Rules */
-  --rule: #E7E2D8;          /* warm hairline (slightly warmer than cool slate) */
-  --rule-strong: #CFC8BA;
-
-  /* Focus */
-  --focus-ring: 0 0 0 3px rgba(158, 107, 59, 0.32);
-
-  /* Layout */
-  --max-width: 1280px;
-  --gutter: 32px;
-  --nav-h: 68px;
-
-  /* Motion */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ============================================================
-   Resets & Base
-   ============================================================ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
-body {
-  font-family: 'Inter Tight', system-ui, sans-serif;
-  font-size: 17px; line-height: 1.55;
-  color: var(--ink); background: var(--surface);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Accessible focus for every interactive element */
-a:focus-visible, button:focus-visible,
-input:focus-visible, select:focus-visible, textarea:focus-visible,
-summary:focus-visible, [tabindex]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: 2px;
-}
-
-/* Shared utilities */
-.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
-.display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
-.eyebrow { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-.accent-rule { display: block; width: 64px; height: 2px; background: var(--accent); margin: 32px 0; }
-
-/* ============================================================
-   Shared Nav
-   ============================================================ */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
-  background: rgba(255, 253, 249, 0.88);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--rule);
-  z-index: 100;
-}
-.nav-inner { height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; }
-.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
-.wordmark-text { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; color: var(--ink); }
-.nav-right { display: flex; align-items: center; gap: 32px; }
-.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
-.nav-links a {
-  font-size: 14px; color: var(--ink-muted); text-decoration: none;
-  transition: color 160ms var(--ease); position: relative;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-links a.active { color: var(--ink); }
-.nav-links a.active::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -22px;
-  height: 2px; background: var(--accent);
-}
-.nav-links a.external::after { content: ' ↗'; color: var(--ink-soft); font-size: 11px; margin-left: 2px; position: static; height: auto; background: transparent; }
-.ticker-tag {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-  color: var(--ink-soft); padding: 4px 10px;
-  border: 1px solid var(--rule-strong); border-radius: 2px;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  transition: border-color 160ms var(--ease), color 160ms var(--ease);
-}
-.ticker-tag:hover { color: var(--ink); border-color: var(--ink-soft); }
-
-/* ============================================================
-   Shared Footer
-   ============================================================ */
-.footer { background: var(--surface); padding: 80px 0 36px; border-top: 1px solid var(--rule); }
-.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 64px; }
-.footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
-.footer .wordmark { margin-bottom: 18px; }
-.footer .wordmark-text { font-size: 24px; }
-.footer-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; max-width: 34ch; margin-bottom: 24px; }
-.footer-addr { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-style: normal; }
-.footer-addr a { color: var(--ink-soft); text-decoration: none; }
-.footer-addr a:hover { color: var(--accent-ink); }
-.footer ul { list-style: none; }
-.footer li { margin-bottom: 11px; font-size: 14px; }
-.footer a { color: var(--ink-muted); text-decoration: none; transition: color 160ms var(--ease); }
-.footer a:hover { color: var(--accent-ink); }
-.footer-bottom { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
-.footer-bottom-links { display: flex; gap: 28px; list-style: none; }
-.footer-social { display: flex; gap: 12px; margin-top: 8px; }
-.footer-social a {
-  width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  color: var(--ink-muted); transition: all 200ms var(--ease);
-}
-.footer-social a:hover { color: var(--accent-ink); border-color: var(--accent); }
-.footer-social svg { width: 15px; height: 15px; }
-
-@media (max-width: 900px) {
-  :root { --gutter: 24px; }
-  .nav-links .desktop-only { display: none; }
-  .nav-right { gap: 16px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .footer-grid > *:first-child { grid-column: 1 / -1; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 540px) {
-  .nav-links { display: none; }
-}
-
-</style>
+<link rel="stylesheet" href="assets/tokens.css">
 <style>
 /* ============================================================
    INVESTORS PAGE — long-form scroll with sticky TOC
@@ -305,6 +161,17 @@ summary:focus-visible, [tabindex]:focus-visible {
   .stock-strip { grid-template-columns: 1fr; }
 }
 </style>
+<template id="__bundler_thumbnail" data-bg-color="#FBF8F3">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="200" fill="#FBF8F3"/>
+    <g transform="translate(100,100)">
+      <path d="M 0,-40 A 40,40 0 0 0 0,40" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 0,-40 A 40,40 0 0 1 0,40" fill="none" stroke="#9E6B3B" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2" fill="#9E6B3B"/>
+    </g>
+    <text x="100" y="170" font-family="Georgia,serif" font-size="14" fill="#0F172A" text-anchor="middle" letter-spacing="2">EOM</text>
+  </svg>
+</template>
 </head>
 <body>
 
@@ -336,7 +203,7 @@ summary:focus-visible, [tabindex]:focus-visible {
   <div class="container">
     <div class="eyebrow">Investor Relations</div>
     <h1 class="display">Clinical-stage. Published legacy. Capital-efficient.</h1>
-    <p class="lead">EOM Pharmaceutical Holdings, Inc. (OTC: IMUC) is a clinical-stage biopharmaceutical company headquartered in Montvale, NJ. Our lead asset EOM613 is a first-in-class, dynamically dual-acting immunomodulator with a published scientific record spanning six decades. In 2025 the Company completed IND-enabling toxicology for EOM613; in 2026 it plans trials in Crohn's disease and cancer cachexia, and advances EOM147 toward retinal disease clinic readiness.</p>
+    <p class="lead">EOM Pharmaceutical Holdings, Inc. (OTC: IMUC) is a clinical-stage biopharmaceutical company headquartered in Montvale, NJ. Our lead asset EOM613 is a first-in-class, dynamically dual-acting immune regulator with a published scientific record spanning six decades. In 2025 the Company completed IND-enabling toxicology for EOM613; in 2026 it plans trials in Crohn's disease and cancer cachexia, and advances EOM147 toward retinal disease clinic readiness.</p>
 
     <div class="stock-strip" aria-label="Stock information">
       <div class="stock-item">
@@ -390,7 +257,7 @@ summary:focus-visible, [tabindex]:focus-visible {
       <!-- 01 THESIS -->
       <section class="inv-section" id="thesis">
         <div class="eyebrow">01 · Investment thesis</div>
-        <h2 class="display">A well-characterized asset, a capital-efficient company, and multiple 2026 catalysts.</h2>
+        <h2 class="display">A validated immune regulator, a capital-efficient company, and multiple 2026 catalysts.</h2>
         <p>EOM Pharmaceutical Holdings, Inc. is advancing two clinical-stage investigational compounds. EOM613 is a peptide–nucleic acid mixture that has demonstrated, in peer-reviewed cell-culture studies, the ability to suppress or stimulate key immune cells depending on the activation state and cytokine environment of those cells. In human trials to date, EOM613 has been studied across five completed Phase 2 programs in four therapeutic areas, with published data consistent with a favorable tolerability profile and signals of biological activity.</p>
         <p>In 2025 the Company <strong>completed IND-enabling toxicological and dosing preclinical animal studies for EOM613 with favorable results</strong>: no adverse drug-related toxic effects were seen with daily subcutaneous injections for 28 consecutive days, including at 13.5 times the highest anticipated human dosing levels. In 2026, EOM plans to initiate a Phase 2 trial of EOM613 in moderate-to-severe Crohn's disease, reactivate an IND for cancer cachexia at the FDA Office of Oncologic Diseases, and advance EOM147 toward retinal disease clinical readiness with a novel eye drop formulation.</p>
         <p>EOM147 is an aminosterol compound investigated for retinal disease, being developed as an eye drop — a potentially differentiated alternative to intraocular injection in a category where anti-VEGF intravitreal therapies dominate.</p>
@@ -406,7 +273,7 @@ summary:focus-visible, [tabindex]:focus-visible {
         <div class="pillars">
           <div class="pillar">
             <div class="p-num">PILLAR 01</div>
-            <h4>A well-characterized asset with a decades-long published record.</h4>
+            <h4>A first-in-class immune regulator with Phase 2 safety data across four indications.</h4>
             <p>EOM613 is backed by a body of scientific literature spanning more than six decades across multiple compound names (Reticulose, Product R, AVR118, OHR118, and now EOM613). Nine peer-reviewed publications document mechanism, preclinical activity, and human clinical experience. The Company is not developing a theoretical target — it is advancing a molecule with an unusually deep historical record into modern indications where its mechanism is now understood to be relevant.</p>
           </div>
           <div class="pillar">
@@ -446,7 +313,7 @@ summary:focus-visible, [tabindex]:focus-visible {
           <div class="catalyst-row">
             <div class="c-when">1H 2026 <span class="c-when-sub">regulatory</span></div>
             <div class="c-title">IND reactivation · Cancer cachexia
-              <em>Based on favorable 2025 IND-enabling tox results, EOM plans to reactivate an IND at the FDA Office of Oncologic Diseases (OOD) toward an open-label Phase II trial in Stage 4 cancer patients. Resolution of clinical hold on the active IND (181300) is a prerequisite step.</em>
+              <em>Based on favorable 2025 IND-enabling tox results, EOM plans to file for IND reactivation at the FDA Office of Oncologic Diseases (OOD) toward an open-label Phase II trial in Stage 4 cancer patients with no approved standard of care.</em>
             </div>
             <div class="c-ref"><a href="news.html">Jan 7, 2026 PR ↗</a></div>
           </div>
@@ -529,7 +396,7 @@ summary:focus-visible, [tabindex]:focus-visible {
             <div class="rn-date">Jan 7, 2026</div>
             <div>
               <h3><a href="news.html">Promising Preclinical Results &amp; Update on EOM613 and EOM147</a></h3>
-              <p class="rn-teaser">IND-enabling tox complete for EOM613 with no adverse effects at 13.5× highest anticipated human dose. Crohn's Phase 2 planned Q1 2026; cachexia IND reactivation; EOM147 eye drop formulation advanced.</p>
+              <p class="rn-teaser">IND-enabling tox complete for EOM613 with no adverse effects at 13.5× highest anticipated human dose. Crohn's Phase 2 planned 2026; cachexia IND reactivation; EOM147 eye drop formulation advanced.</p>
             </div>
             <a href="news.html" class="rn-link">Read release →</a>
           </article>
@@ -695,7 +562,7 @@ summary:focus-visible, [tabindex]:focus-visible {
           </svg>
           <span class="wordmark-text">EOM</span>
         </a>
-        <p class="footer-desc">Clinical-stage biopharmaceutical company advancing EOM613 and EOM147. Restoring immune balance.</p>
+        <p class="footer-desc">Clinical-stage biopharmaceutical company advancing EOM613, a first-in-class immune regulator, and EOM147 for retinal disease.</p>
         <address class="footer-addr">
           EOM Pharmaceutical Holdings, Inc.<br>
           136 Summit Avenue, Suite 100<br>
