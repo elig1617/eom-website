@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — EOM Pharmaceutical Holdings, Inc.</title>
+<meta name="description" content="Press releases, regulatory updates, and scientific milestones from EOM Pharmaceutical Holdings, Inc. (OTC: IMUC).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EOM Pharmaceuticals — Design Tokens
+   Shared across all pages. Single source of truth.
+   ============================================================ */
+
+:root {
+  /* Ink (neutrals, warm-leaning slate) */
+  --ink: #0F172A;
+  --ink-muted: #334155;
+  --ink-soft: #64748B;
+
+  /* Accent (umber) */
+  --accent: #9E6B3B;        /* primary accent — rules, dots, marks */
+  --accent-ink: #8A5D33;    /* darker for inline text links (WCAG AA on white) */
+  --accent-soft: #C9996B;   /* on dark surfaces only */
+  --accent-tint: rgba(158, 107, 59, 0.12);
+
+  /* Surfaces (warm) */
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #FDFBF7;  /* warm cream — used for raised sections */
+  --surface-raised: #FDFBF7;/* unified with soft; kept for back-compat */
+
+  /* Rules */
+  --rule: #E7E2D8;          /* warm hairline (slightly warmer than cool slate) */
+  --rule-strong: #CFC8BA;
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgba(158, 107, 59, 0.32);
+
+  /* Layout */
+  --max-width: 1280px;
+  --gutter: 32px;
+  --nav-h: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Resets & Base
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 17px; line-height: 1.55;
+  color: var(--ink); background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessible focus for every interactive element */
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 2px;
+}
+
+/* Shared utilities */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
+.display { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
+.eyebrow { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.accent-rule { display: block; width: 64px; height: 2px; background: var(--accent); margin: 32px 0; }
+
+/* ============================================================
+   Shared Nav
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--rule);
+  z-index: 100;
+}
+.nav-inner { height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; }
+.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.wordmark-text { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; letter-spacing: -0.015em; color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 32px; }
+.nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.nav-links a {
+  font-size: 14px; color: var(--ink-muted); text-decoration: none;
+  transition: color 160ms var(--ease); position: relative;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); }
+.nav-links a.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -22px;
+  height: 2px; background: var(--accent);
+}
+.nav-links a.external::after { content: ' ↗'; color: var(--ink-soft); font-size: 11px; margin-left: 2px; position: static; height: auto; background: transparent; }
+.ticker-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--ink-soft); padding: 4px 10px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.ticker-tag:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+/* ============================================================
+   Shared Footer
+   ============================================================ */
+.footer { background: var(--surface); padding: 80px 0 36px; border-top: 1px solid var(--rule); }
+.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 64px; }
+.footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; }
+.footer .wordmark { margin-bottom: 18px; }
+.footer .wordmark-text { font-size: 24px; }
+.footer-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.65; max-width: 34ch; margin-bottom: 24px; }
+.footer-addr { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-style: normal; }
+.footer-addr a { color: var(--ink-soft); text-decoration: none; }
+.footer-addr a:hover { color: var(--accent-ink); }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 11px; font-size: 14px; }
+.footer a { color: var(--ink-muted); text-decoration: none; transition: color 160ms var(--ease); }
+.footer a:hover { color: var(--accent-ink); }
+.footer-bottom { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; gap: 16px; }
+.footer-bottom-links { display: flex; gap: 28px; list-style: none; }
+.footer-social { display: flex; gap: 12px; margin-top: 8px; }
+.footer-social a {
+  width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-muted); transition: all 200ms var(--ease);
+}
+.footer-social a:hover { color: var(--accent-ink); border-color: var(--accent); }
+.footer-social svg { width: 15px; height: 15px; }
+
+@media (max-width: 900px) {
+  :root { --gutter: 24px; }
+  .nav-links .desktop-only { display: none; }
+  .nav-right { gap: 16px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-grid > *:first-child { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 540px) {
+  .nav-links { display: none; }
+}
+
+</style>
+<style>
+.page-head { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 56px; border-bottom: 1px solid var(--rule); }
+.breadcrumb { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 32px; }
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 160ms; }
+.breadcrumb a:hover { border-bottom-color: var(--accent); }
+.page-head-inner { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.page-head h1 { font-size: clamp(48px, 6.4vw, 88px); max-width: 10ch; }
+.page-head p { color: var(--ink-muted); font-size: 16px; line-height: 1.6; max-width: 44ch; }
+
+/* FILTERS */
+.filters { padding: 28px 0; border-bottom: 1px solid var(--rule); background: var(--surface); position: sticky; top: var(--nav-h); z-index: 40; }
+.filters-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.filter-group { display: flex; gap: 4px; align-items: center; }
+.filter-group .label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-right: 18px; }
+.filter-btn { background: none; border: 1px solid transparent; padding: 8px 14px; font-size: 13px; color: var(--ink-muted); cursor: pointer; font-family: inherit; transition: all 160ms var(--ease); border-radius: 2px; }
+.filter-btn:hover { color: var(--ink); }
+.filter-btn.active { color: var(--ink); border-color: var(--ink); background: var(--surface-soft); }
+.sort-meta { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+
+/* FEATURED RELEASE */
+.featured-release { background: var(--ink); color: #fff; padding: 72px 0; border-bottom: 1px solid var(--rule); }
+.featured-release-inner { display: grid; grid-template-columns: 180px 1fr 200px; gap: 56px; align-items: start; }
+.featured-release .featured-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.featured-release .release-date { color: rgba(255,255,255,0.6); padding-top: 0; }
+.featured-release .release-date .tag { background: rgba(159,107,59,0.25); color: #E8C49C; margin-top: 10px; }
+.featured-release h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.12; letter-spacing: -0.02em; color: #fff; margin-bottom: 20px; max-width: 28ch; }
+.featured-release h2 a { color: inherit; text-decoration: none; }
+.featured-release h2 a:hover { color: var(--accent-ink); }
+.featured-release .lede { color: rgba(255,255,255,0.82); font-size: 17px; line-height: 1.65; max-width: 62ch; margin-bottom: 18px; }
+.featured-release .lede strong { color: #fff; }
+.featured-release .bullets { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 10px; }
+.featured-release .bullets li { font-size: 14px; color: rgba(255,255,255,0.82); padding-left: 22px; position: relative; line-height: 1.55; }
+.featured-release .bullets li::before { content: ''; position: absolute; left: 0; top: 10px; width: 10px; height: 1px; background: var(--accent); }
+.featured-release .release-meta { color: rgba(255,255,255,0.5); }
+.featured-release .release-cta a { color: var(--accent); border-color: var(--accent); font-size: 14px; }
+.featured-release .release-cta a:hover { color: #fff; }
+
+/* RELEASE LIST */
+.releases { padding: 72px 0 112px; }
+.release { padding: 40px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 180px 1fr 140px; gap: 56px; align-items: start; }
+.release:first-child { border-top: 1px solid var(--rule); }
+.release-date { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; padding-top: 6px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.release-date .tag { display: block; margin-top: 8px; font-size: 10px; padding: 3px 8px; background: var(--accent-tint); color: var(--accent-ink); letter-spacing: 0.1em; font-weight: 600; width: fit-content; border-radius: 2px; }
+.release-body h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(22px, 2vw, 28px); line-height: 1.25; color: var(--ink); margin-bottom: 14px; letter-spacing: -0.015em; max-width: 34ch; }
+.release-body h3 a { color: inherit; text-decoration: none; transition: color 160ms; }
+.release-body h3 a:hover { color: var(--accent-ink); }
+.release-body p { font-size: 15px; line-height: 1.65; color: var(--ink-muted); max-width: 68ch; margin-bottom: 18px; }
+.release-body p strong { color: var(--ink); font-weight: 500; }
+.release-meta { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; }
+.release-meta span + span::before { content: ' · '; margin: 0 4px; }
+.release-cta { text-align: right; padding-top: 8px; }
+.release-cta a { font-size: 13px; color: var(--accent-ink); text-decoration: none; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; display: inline-block; }
+.release-cta a:hover { color: var(--ink); }
+
+/* MEDIA KIT */
+.media-kit { background: var(--paper); padding: 96px 0; border-top: 1px solid var(--rule); }
+.media-kit-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+.media-kit-head .eyebrow { margin-bottom: 18px; }
+.media-kit-head h2.display { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 24px; max-width: 14ch; }
+.media-kit-head p { font-size: 15px; line-height: 1.65; color: var(--ink-muted); max-width: 44ch; }
+.media-kit-head .inline-link { color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid rgba(158,107,59,0.4); }
+.media-kit-items { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.kit-item { padding: 28px 28px 32px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--paper); position: relative; transition: background 200ms; }
+.kit-item:hover { background: var(--surface-soft); }
+.kit-meta { display: flex; justify-content: space-between; align-items: baseline; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: 0.06em; margin-bottom: 18px; text-transform: uppercase; }
+.kit-meta .kit-num { color: var(--accent-ink); font-weight: 500; letter-spacing: 0.12em; }
+.kit-item h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; color: var(--ink); }
+.kit-item p { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 18px; max-width: 36ch; }
+.kit-link { font-size: 13px; font-weight: 500; color: var(--accent-ink); text-decoration: none; letter-spacing: 0.02em; border-bottom: 1px solid rgba(158, 107, 59, 0.35); padding-bottom: 2px; transition: color 160ms, border-color 160ms; }
+.kit-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.media-kit-contact { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.media-kit-contact > div { display: flex; flex-direction: column; gap: 6px; }
+.media-kit-contact .contact-label { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+.media-kit-contact a { font-size: 16px; color: var(--ink); text-decoration: none; font-family: 'Newsreader', serif; font-weight: 500; letter-spacing: -0.005em; border-bottom: 1px solid transparent; transition: border-color 160ms; }
+.media-kit-contact a:hover { border-bottom-color: var(--accent); color: var(--accent-ink); }
+
+/* SAFE HARBOR */
+.safe-harbor { background: var(--surface-soft); padding: 96px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.safe-harbor-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+.safe-harbor .eyebrow { margin-bottom: 20px; }
+.safe-harbor h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.015em; max-width: 18ch; }
+.safe-harbor-body { font-size: 14px; line-height: 1.75; color: var(--ink-muted); }
+.safe-harbor-body p + p { margin-top: 16px; }
+.safe-harbor-body strong { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .page-head { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 40px; }
+  .page-head-inner { grid-template-columns: 1fr; }
+  .filters { position: static; padding: 24px 0; }
+  .filters-inner { flex-direction: column; align-items: flex-start; }
+  .filter-group { flex-wrap: wrap; }
+  .release { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+  .release-cta { text-align: left; padding-top: 0; }
+  .safe-harbor { padding: 64px 0; }
+  .safe-harbor-grid { grid-template-columns: 1fr; gap: 32px; }
+  .media-kit { padding: 64px 0; }
+  .media-kit-grid { grid-template-columns: 1fr; gap: 40px; }
+  .media-kit-items { grid-template-columns: 1fr; }
+  .media-kit-contact { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="wordmark" aria-label="EOM Pharmaceuticals — home">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M 20,6 A 14,14 0 0 0 20,34" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><path d="M 20,6 A 14,14 0 0 1 20,34" fill="none" stroke="#9E6B3B" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="1.2" fill="#9E6B3B"/></svg>
+      <span class="wordmark-text">EOM</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li class="desktop-only"><a href="science.html">Science &amp; Pipeline</a></li>
+        <li class="desktop-only"><a href="company.html">Company</a></li>
+        <li class="desktop-only"><a href="news.html" class="active">News</a></li>
+        <li class="desktop-only"><a href="investors.html">Investors</a></li>
+      </ul>
+      <a href="investors.html" class="ticker-tag">OTC: IMUC</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEAD -->
+<header class="page-head">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; News</div>
+    <div class="page-head-inner">
+      <h1 class="display">News &amp; releases.</h1>
+      <p>Press releases, regulatory filings, and scientific milestones from EOM Pharmaceutical Holdings, Inc.</p>
+    </div>
+  </div>
+</header>
+
+<!-- FILTERS -->
+<div class="filters">
+  <div class="container">
+    <div class="filters-inner">
+      <div class="filter-group">
+        <span class="label">Filter</span>
+        <button class="filter-btn active" data-filter="all" aria-label="Show all releases">All</button>
+        <button class="filter-btn" data-filter="clinical" aria-label="Filter by clinical releases">Clinical</button>
+        <button class="filter-btn" data-filter="corporate" aria-label="Filter by corporate releases">Corporate</button>
+        <button class="filter-btn" data-filter="regulatory" aria-label="Filter by regulatory releases">Regulatory</button>
+      </div>
+      <div class="sort-meta">Newest first · 5 releases</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED RELEASE — Jan 7, 2026 -->
+<section class="featured-release" data-category="clinical">
+  <div class="container">
+    <div class="featured-release-inner">
+      <div class="release-date">
+        <div class="featured-label">Latest release</div>
+        Jan 7, 2026
+        <span class="tag">CLINICAL</span>
+      </div>
+      <div class="release-body">
+        <h2><a href="#">EOM Pharmaceutical Holdings Reports Promising Preclinical Results and Provides an Update on EOM613 and EOM147</a></h2>
+        <p class="lede">Montvale, NJ — EOM Pharmaceutical Holdings, Inc. (OTC: IMUC) today provided an update on its preclinical programs in 2025 and its planned clinical activities in 2026 for its two lead product candidates, EOM613 and EOM147.</p>
+        <p class="lede">In 2025, the Company completed <strong>IND-enabling toxicological and dosing preclinical animal studies for EOM613 with favorable results</strong>. No adverse drug-related toxic effects were seen with daily subcutaneous injections of EOM613 for 28 consecutive days, including at 13.5× the highest anticipated human dosing levels. No adverse effects were seen on histopathological testing.</p>
+        <ul class="bullets">
+          <li><strong>Crohn's disease (EOM613) —</strong> 15–20 patient trial planned to initiate Q1 2026 in New Brunswick and Lakewood, NJ, under Principal Investigator Arkady Broder, MD, of St. Peter's Healthcare System.</li>
+          <li><strong>Cancer cachexia (EOM613) —</strong> IND reactivation planned at the FDA Office of Oncologic Diseases (OOD), with the goal of an open-label Phase II trial in Stage 4 cancer patients.</li>
+          <li><strong>Retinal disease (EOM147) —</strong> novel eye drop formulation developed; GMP synthesis and ocular toxicology studies anticipated to begin Q1 2026 in Quebec, Canada, toward Phase I/II trials in RVO (US) and diabetic retinopathy (Mexico, India).</li>
+        </ul>
+        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · EOM147 · preclinical · Crohn's · cachexia · retinal</span></div>
+      </div>
+      <div class="release-cta"><a href="#">Read full release →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RELEASES -->
+<section class="releases">
+  <div class="container">
+
+    <article class="release" data-category="clinical">
+      <div class="release-date">Nov 7, 2023<span class="tag">CLINICAL</span></div>
+      <div class="release-body">
+        <h3><a href="#">EOM Pharmaceutical Holdings Provides an Update on its Lead Drug Candidate EOM613</a></h3>
+        <p>EOM Pharmaceutical Holdings, Inc. (OTC: IMUC) today provided an update on the Company's lead drug candidate, EOM613, and the results of its R1: RESCUE Phase 1/2a clinical study in hospitalized COVID-19 patients.</p>
+        <p>The R1: RESCUE study indicated <strong>marked beneficial reductions of the soluble IL-2 receptor (sIL-2R) cytokine levels</strong> in treated patients, with a concomitant mitigation of the release of the pro-inflammatory cytokine TNF-α. The Company believes these findings are consistent with EOM613's hypothesized dynamically dual-acting mechanism.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · COVID-19 · cytokines</span></div>
+      </div>
+      <div class="release-cta"><a href="#">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="corporate">
+      <div class="release-date">Jun 14, 2022<span class="tag">CORPORATE</span></div>
+      <div class="release-body">
+        <h3><a href="#">EOM Pharmaceutical Holdings Announces Reorganization and Advances Subcutaneous Program</a></h3>
+        <p>The Company announced organizational updates supporting continued development of EOM613 by subcutaneous administration. The release outlined scientific rationale and near-term clinical priorities.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: corporate · EOM613</span></div>
+      </div>
+      <div class="release-cta"><a href="#">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="clinical">
+      <div class="release-date">Oct 3, 2021<span class="tag">CLINICAL</span></div>
+      <div class="release-body">
+        <h3><a href="#">EOM Pharmaceutical Holdings Initiates Enrollment in R1: RESCUE Phase 1/2a Study of EOM613 in Hospitalized COVID-19</a></h3>
+        <p>The Company announced initiation of enrollment in the R1: RESCUE Phase 1/2a study evaluating subcutaneous EOM613 in hospitalized patients with moderate-to-severe COVID-19. Primary endpoints include safety and tolerability, with exploratory cytokine endpoints.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · COVID-19 · clinical trial</span></div>
+      </div>
+      <div class="release-cta"><a href="#">Read release →</a></div>
+    </article>
+
+    <article class="release" data-category="regulatory">
+      <div class="release-date">Feb 22, 2021<span class="tag">REGULATORY</span></div>
+      <div class="release-body">
+        <h3><a href="#">EOM Pharmaceutical Holdings Files IND for EOM613 in Hospitalized COVID-19</a></h3>
+        <p>The Company filed an Investigational New Drug (IND) application with the U.S. Food and Drug Administration for EOM613 in hospitalized patients with COVID-19, enabling the subsequent R1: RESCUE Phase 1/2a clinical study.</p>
+        <div class="release-meta"><span>Montvale, NJ</span><span>GlobeNewswire</span><span>Tags: EOM613 · IND · FDA</span></div>
+      </div>
+      <div class="release-cta"><a href="#">Read release →</a></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- MEDIA KIT -->
+<section class="media-kit">
+  <div class="container">
+    <div class="media-kit-grid">
+      <div class="media-kit-head">
+        <div class="eyebrow">Media kit</div>
+        <h2 class="display">For press &amp; analysts.</h2>
+        <p>Company background, leadership headshots, logo files, and approved imagery for editorial use. Direct media inquiries to <a href="mailto:press@eompharma.com" class="inline-link">press@eompharma.com</a>.</p>
+      </div>
+      <div class="media-kit-items">
+        <article class="kit-item">
+          <div class="kit-meta"><span class="kit-num">01</span><span class="kit-format">PDF · 2.3 MB</span></div>
+          <h3>Company fact sheet</h3>
+          <p>One-page corporate overview: pipeline, leadership, financing structure, and key dates.</p>
+          <a href="#" class="kit-link">Download fact sheet →</a>
+        </article>
+        <article class="kit-item">
+          <div class="kit-meta"><span class="kit-num">02</span><span class="kit-format">ZIP · logos &amp; wordmarks</span></div>
+          <h3>Logo &amp; brand assets</h3>
+          <p>EOM logo and wordmark in SVG, PNG, and EPS — light and dark variants, with usage guidance.</p>
+          <a href="#" class="kit-link">Download brand pack →</a>
+        </article>
+        <article class="kit-item">
+          <div class="kit-meta"><span class="kit-num">03</span><span class="kit-format">ZIP · headshots</span></div>
+          <h3>Leadership headshots</h3>
+          <p>High-resolution headshots of the executive team, cleared for editorial reproduction.</p>
+          <a href="#" class="kit-link">Download headshots →</a>
+        </article>
+        <article class="kit-item">
+          <div class="kit-meta"><span class="kit-num">04</span><span class="kit-format">PDF · backgrounder</span></div>
+          <h3>EOM613 scientific backgrounder</h3>
+          <p>Mechanism overview, prior clinical record, and references — written for science journalists.</p>
+          <a href="#" class="kit-link">Download backgrounder →</a>
+        </article>
+      </div>
+    </div>
+    <div class="media-kit-contact">
+      <div>
+        <span class="contact-label">Media inquiries</span>
+        <a href="mailto:press@eompharma.com">press@eompharma.com</a>
+      </div>
+      <div>
+        <span class="contact-label">Investor relations</span>
+        <a href="mailto:ir@eompharma.com">ir@eompharma.com</a>
+      </div>
+      <div>
+        <span class="contact-label">General</span>
+        <a href="tel:+12013510605">(201) 351-0605</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFE HARBOR (short strip) -->
+<section class="safe-harbor" id="safe-harbor">
+  <div class="container">
+    <div class="safe-harbor-grid">
+      <div>
+        <div class="eyebrow">Safe harbor</div>
+        <h2 class="display">Forward-looking statements.</h2>
+      </div>
+      <div class="safe-harbor-body">
+        <p>Press releases linked from this page may contain <strong>forward-looking statements</strong> within the meaning of Section 27A of the Securities Act of 1933 and Section 21E of the Securities Exchange Act of 1934. Such statements are subject to risks and uncertainties that may cause actual results to differ materially. <strong>EOM613 and EOM147 are investigational compounds</strong> and have not been approved by the FDA or any other regulatory authority.</p>
+        <p>For the full Safe Harbor statement, the complete list of risk factors, and the Company's investigational-status disclosures, please see the <a href="safe-harbor.html"><strong>standalone Safe Harbor page</strong> →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="wordmark">
+          <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M 20,6 A 14,14 0 0 0 20,34" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><path d="M 20,6 A 14,14 0 0 1 20,34" fill="none" stroke="#9E6B3B" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="1.2" fill="#9E6B3B"/></svg>
+          <span class="wordmark-text">EOM</span>
+        </a>
+        <p class="footer-desc">EOM Pharmaceutical Holdings, Inc. is a clinical-stage pharmaceutical holding company. Its wholly-owned operating subsidiary, EOM Pharmaceuticals, Inc., advances EOM613 and EOM147.</p>
+        <address class="footer-addr">136 Summit Avenue, Suite 100<br>Montvale, NJ 07645<br>(201) 351-0605<br><a href="mailto:info@eompharma.com">info@eompharma.com</a></address>
+      </div>
+      <div><h4>Sitemap</h4><ul><li><a href="science.html">Science &amp; Pipeline</a></li><li><a href="company.html">Company</a></li><li><a href="news.html">News</a></li><li><a href="investors.html">Investors</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#" aria-disabled="true" title="Coming soon">Privacy <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li><li><a href="#" aria-disabled="true" title="Coming soon">Terms <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li><li><a href="safe-harbor.html">Safe Harbor</a></li><li><a href="#" aria-disabled="true" title="Coming soon">Accessibility <span style="color:var(--ink-soft); font-size:11px;">(coming soon)</span></a></li></ul></div>
+      <div>
+        <h4>Follow</h4>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/eompharma" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+          <a href="https://twitter.com/eompharma" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 EOM Pharmaceuticals, Inc., a wholly-owned operating subsidiary of EOM Pharmaceutical Holdings, Inc. (OTC: IMUC).</div>
+      <ul class="footer-bottom-links"><li><a href="safe-harbor.html">Forward-looking statements</a></li><li><a href="company.html#contact">Contact</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const buttons = document.querySelectorAll('.filter-btn');
+  const releases = document.querySelectorAll('.release');
+  const countEl = document.querySelector('.sort-meta');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      let visible = 0;
+      releases.forEach((r) => {
+        const show = f === 'all' || r.dataset.category === f;
+        r.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = 'Newest first · ' + visible + ' release' + (visible === 1 ? '' : 's');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
