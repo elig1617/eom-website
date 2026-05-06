@@ -259,8 +259,8 @@
     </div>
     <div class="leaders">
       <article class="leader">
-        <div class="leader-photo" data-photo-id="photo-eg">
-          <span class="initials">EG</span>
+        <div class="leader-photo">
+          <img src="https://eompharma.com/wp-content/uploads/2021/06/Eli_Goldberger_EOM_COO.jpg" alt="Eli Goldberger" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
         </div>
         <div>
           <div class="leader-role">Founder, Chairman &amp; Chief Operating Officer</div>
@@ -270,8 +270,8 @@
         </div>
       </article>
       <article class="leader">
-        <div class="leader-photo" data-photo-id="photo-it">
-          <span class="initials">IT</span>
+        <div class="leader-photo">
+          <img src="https://eompharma.com/wp-content/uploads/2021/02/Dr.-Irach-Taraporewala-Photo.jpg" alt="Dr. Irach B. Taraporewala" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
         </div>
         <div>
           <div class="leader-role">Chief Executive Officer &amp; Director</div>
@@ -281,8 +281,8 @@
         </div>
       </article>
       <article class="leader">
-        <div class="leader-photo" data-photo-id="photo-sh">
-          <span class="initials">SH</span>
+        <div class="leader-photo">
+          <img src="https://eompharma.com/wp-content/uploads/2021/02/dr-Hirschman-v2-copy.jpg" alt="Dr. Shalom Z. Hirschman" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
         </div>
         <div>
           <div class="leader-role">Co-Founder, Chief Scientific Officer &amp; Medical Director</div>
@@ -292,8 +292,8 @@
         </div>
       </article>
       <article class="leader">
-        <div class="leader-photo" data-photo-id="photo-wd">
-          <span class="initials">WD</span>
+        <div class="leader-photo">
+          <img src="https://eompharma.com/wp-content/uploads/2021/08/Wayne_Danson_CFO_final.jpg" alt="Wayne I. Danson" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
         </div>
         <div>
           <div class="leader-role">Chief Financial Officer &amp; Treasurer</div>
@@ -329,7 +329,9 @@
       <p>The SAB is chaired by a former senior R&amp;D executive at one of the largest pharmaceutical companies in the world. Additional members will be announced as the SAB is built out.</p>
     </div>
     <article class="leader" style="grid-template-columns: 160px 1fr; gap: 40px; max-width: 980px;">
-      <div class="leader-photo" style="width: 160px; height: 200px;"><span class="initials">FD</span></div>
+      <div class="leader-photo" style="width: 160px; height: 200px;">
+        <img src="https://eompharma.com/wp-content/uploads/2021/07/FRANK-DOUGLAS.jpg" alt="Dr. Frank L. Douglas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
+      </div>
       <div>
         <div class="leader-role">Chair, Scientific Advisory Board</div>
         <h3 class="leader-name">Dr. Frank L. Douglas, Ph.D., M.D.</h3>
@@ -397,46 +399,6 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  const photos = [
-    { slug: 'eli-goldberger-photo',         id: 'photo-eg' },
-    { slug: 'dr-irach-taraporewala-photo',   id: 'photo-it' },
-    { slug: 'dr-shalom-z-hirschman-photo',   id: 'photo-sh' },
-    { slug: 'wayne-danson-photo',            id: 'photo-wd' },
-  ];
-  const months = [
-    '2020/10','2020/11','2020/12',
-    '2021/01','2021/02','2021/03','2021/04','2021/05','2021/06',
-    '2021/07','2021/08','2021/09','2021/10','2021/11','2021/12',
-    '2022/01','2022/02','2022/03',
-  ];
-  const base = 'https://eompharma.com/wp-content/uploads/';
-
-  photos.forEach(({ slug, id }) => {
-    const wrap = document.querySelector(`[data-photo-id="${id}"]`);
-    if (!wrap) return;
-    const initials = wrap.querySelector('.initials');
-    let i = 0;
-    function tryNext() {
-      if (i >= months.length) return;
-      const url = base + months[i++] + '/' + slug + '.jpg';
-      const img = new Image();
-      img.onload = function () {
-        const el = document.createElement('img');
-        el.src = url;
-        el.alt = '';
-        el.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center';
-        wrap.appendChild(el);
-        if (initials) initials.style.display = 'none';
-      };
-      img.onerror = tryNext;
-      img.src = url;
-    }
-    tryNext();
-  });
-})();
-</script>
 
 </body>
 </html>
