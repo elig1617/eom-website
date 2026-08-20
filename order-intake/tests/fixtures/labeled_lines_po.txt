@@ -1,0 +1,31 @@
+Purchase Order Number: 36C54126P0099
+Order Date: 2026-01-15
+
+Ship To:
+VA Hudson Valley Health Care
+2094 Albany Post Road
+Montrose, NY 10548
+Station: 620
+
+Contact:
+Alex Rivera
+alex.rivera@va.gov
+(914) 737-4400
+
+CLIN: 0001
+Description: Walking boot, tall
+Part Number: WB-TALL-01
+Quantity: 4
+Unit: EA
+Unit Price: 62.25
+Amount: 249.00
+
+CLIN: 0002
+Description: Extra liner
+SKU: WB-LINER
+Qty: 8
+Unit: EA
+Unit Price: 12.00
+Amount: 96.00
+
+Grand Total: $345.00

@@ -1,0 +1,32 @@
+DEPARTMENT OF VETERANS AFFAIRS
+PURCHASE ORDER
+
+Order Number: 36C25026P0123
+Contract Number: 36C250-24-A-0001
+Requisition Number: 528-26-1-123-0001
+Order Date: 03/12/2026
+Delivery Date: 04/01/2026
+
+Issued By:
+Network Contracting Office 10
+4100 West 3rd Street
+Dayton, OH 45428
+
+Deliver To:
+VA Medical Center Cleveland
+10701 East Boulevard
+Cleveland, OH 44106
+Station: 541
+
+POC / Contact:
+Jane Smith
+Purchasing Agent
+jane.smith@va.gov
+(216) 791-3800
+
+SCHEDULE OF SUPPLIES/SERVICES
+
+0001  Orthopedic Knee Brace, L1833        6515-01-234-5678   12  EA    145.00      1740.00
+0002  Cervical Collar, Aspen Vista        NC-ASP-VISTA        6  EA     89.50       537.00
+
+Total Award Amount: $2,277.00
