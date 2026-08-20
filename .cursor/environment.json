@@ -1,0 +1,13 @@
+{
+  "name": "EOM Website",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "python3 -m http.server 8000 --bind 0.0.0.0",
+      "description": "Static HTTP server for the EOM marketing site. Serves the repo root; open http://localhost:8000/index.html."
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 8000 }
+  ]
+}
