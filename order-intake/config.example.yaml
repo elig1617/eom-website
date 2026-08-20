@@ -1,0 +1,115 @@
+# Copy to config.yaml and fill table/field slugs from:
+#   python -m order_intake inspect
+#
+# Do not put API keys here. Use SMARTSUITE_API_KEY and SMARTSUITE_ACCOUNT_ID.
+
+inbox_dir: ./inbox
+processed_dir: ./processed
+review_dir: ./review
+
+# Writes never happen unless you pass --commit.
+# Even with --commit, a PO is quarantined if any critical match is missing or ambiguous.
+require_contact: true
+
+smartsuite:
+  base_url: https://app.smartsuite.com/api/v1
+
+tables:
+  customers:
+    id: REPLACE_CUSTOMERS_TABLE_ID
+    fields:
+      name:
+        slug: title
+        type: recordtitlefield
+      station:
+        slug: REPLACE_STATION_SLUG
+        type: textfield
+      address:
+        slug: REPLACE_ADDRESS_SLUG
+        type: addressfield
+      city:
+        slug: REPLACE_CITY_SLUG
+        type: textfield
+
+  contacts:
+    id: REPLACE_CONTACTS_TABLE_ID
+    fields:
+      name:
+        slug: title
+        type: recordtitlefield
+      email:
+        slug: REPLACE_EMAIL_SLUG
+        type: emailfield
+      phone:
+        slug: REPLACE_PHONE_SLUG
+        type: phonefield
+      customer:
+        slug: REPLACE_CONTACT_CUSTOMER_SLUG
+        type: linkedrecordfield
+
+  products:
+    id: REPLACE_PRODUCTS_TABLE_ID
+    fields:
+      name:
+        slug: title
+        type: recordtitlefield
+      sku:
+        slug: REPLACE_SKU_SLUG
+        type: textfield
+      nsn:
+        slug: REPLACE_NSN_SLUG
+        type: textfield
+
+  orders:
+    id: REPLACE_ORDERS_TABLE_ID
+    fields:
+      title:
+        slug: title
+        type: recordtitlefield
+      po_number:
+        slug: REPLACE_PO_NUMBER_SLUG
+        type: textfield
+      customer:
+        slug: REPLACE_ORDER_CUSTOMER_SLUG
+        type: linkedrecordfield
+      contact:
+        slug: REPLACE_ORDER_CONTACT_SLUG
+        type: linkedrecordfield
+      order_date:
+        slug: REPLACE_ORDER_DATE_SLUG
+        type: datefield
+      ship_address:
+        slug: REPLACE_SHIP_ADDRESS_SLUG
+        type: addressfield
+      status:
+        slug: status
+        type: statusfield
+        new_value: backlog
+
+  lines:
+    id: REPLACE_LINES_TABLE_ID
+    fields:
+      title:
+        slug: title
+        type: recordtitlefield
+      order:
+        slug: REPLACE_LINE_ORDER_SLUG
+        type: linkedrecordfield
+      product:
+        slug: REPLACE_LINE_PRODUCT_SLUG
+        type: linkedrecordfield
+      quantity:
+        slug: REPLACE_QTY_SLUG
+        type: numberfield
+      unit:
+        slug: REPLACE_UNIT_SLUG
+        type: textfield
+      unit_price:
+        slug: REPLACE_UNIT_PRICE_SLUG
+        type: currencyfield
+      clin:
+        slug: REPLACE_CLIN_SLUG
+        type: textfield
+      description:
+        slug: REPLACE_LINE_DESC_SLUG
+        type: textfield
