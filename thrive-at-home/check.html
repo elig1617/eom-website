@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check My Benefits | Thrive at Home Institute</title>
+<meta name="description" content="Answer a few simple questions to see the home care services and benefits you may qualify for through Medicare, Medicaid, VA, your health plan or injury coverage.">
+<meta property="og:title" content="Check My Benefits | Thrive at Home Institute">
+<meta property="og:description" content="Answer a few simple questions to see the home care services and benefits you may qualify for through Medicare, Medicaid, VA, your health plan or injury coverage.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F5C55">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="topbar">
+  <div class="container">
+    <span class="hide-sm">Free, friendly help finding the care you're entitled to at home.</span>
+    <span>Talk to a care advisor: <a data-phone href="#">(888) 555-0199</a></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container" style="position:relative">
+    <a class="brand" href="index.html" aria-label="Thrive at Home Institute — home"><img src="assets/img/logo.svg" alt="Thrive at Home Institute" width="270" height="60"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html#how">How It Works</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn btn-primary" href="check.html">Check My Benefits</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero" style="padding-bottom:20px">
+  <div class="container center">
+    <span class="eyebrow">Free benefits checker</span>
+    <h1>What care can you get at home?</h1>
+    <p class="lead">Answer a few simple questions. We'll show you the home services and benefits you may qualify for, then help you get them.</p>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="container wizard-wrap">
+    <div class="wizard" id="wizard">
+      <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+      <!-- STEP 1 -->
+      <fieldset class="wstep" data-step="0" style="border:0;padding:0;margin:0">
+        <span class="step-label">Step 1 of 4</span>
+        <legend class="hidden">About you</legend>
+        <h2>Who are we finding help for?</h2>
+        <p class="hint">Many people fill this out for a parent or spouse. That's perfectly fine.</p>
+        <div class="options" role="radiogroup" aria-label="Who needs help">
+          <div class="option"><input type="radio" name="who" id="who-me" value="me"><label for="who-me"><span class="emoji">🙋</span><span>Myself</span></label></div>
+          <div class="option"><input type="radio" name="who" id="who-loved" value="loved"><label for="who-loved"><span class="emoji">👪</span><span>Someone I care for<small>A parent, spouse, relative or friend</small></span></label></div>
+        </div>
+        <h3 style="margin-top:28px">How old is the person who needs care?</h3>
+        <div class="options" role="radiogroup" aria-label="Age">
+          <div class="option"><input type="radio" name="age" id="age-u" value="under65"><label for="age-u"><span class="emoji">🌿</span><span>Under 65</span></label></div>
+          <div class="option"><input type="radio" name="age" id="age-o" value="65plus"><label for="age-o"><span class="emoji">🌳</span><span>65 or older</span></label></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 2 -->
+      <fieldset class="wstep hidden" data-step="1" style="border:0;padding:0;margin:0">
+        <span class="step-label">Step 2 of 4</span>
+        <legend class="hidden">Coverage</legend>
+        <h2>What coverage do you have?</h2>
+        <p class="hint">Choose all that apply. Not sure? Pick "I'm not sure" and we'll help you figure it out.</p>
+        <div class="options">
+          <div class="option"><input type="checkbox" name="coverage" id="c-medicare" value="medicare"><label for="c-medicare"><span class="emoji">🔵</span><span>Medicare<small>Red, white &amp; blue card</small></span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-ma" value="ma"><label for="c-ma"><span class="emoji">🟢</span><span>Medicare Advantage<small>A Medicare plan from a private insurer</small></span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-medicaid" value="medicaid"><label for="c-medicaid"><span class="emoji">🟣</span><span>Medicaid<small>State health coverage</small></span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-dual" value="dual"><label for="c-dual"><span class="emoji">➕</span><span>Both Medicare &amp; Medicaid<small>Sometimes called "dual eligible"</small></span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-va" value="va"><label for="c-va"><span class="emoji">🎖️</span><span>Veteran / VA benefits</span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-nofault" value="nofault"><label for="c-nofault"><span class="emoji">🚗</span><span>Car accident coverage<small>No-fault / PIP auto insurance</small></span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-wc" value="wc"><label for="c-wc"><span class="emoji">🦺</span><span>Workers' compensation<small>Injured on the job</small></span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-private" value="private"><label for="c-private"><span class="emoji">💼</span><span>Private / employer insurance</span></label></div>
+          <div class="option"><input type="checkbox" name="coverage" id="c-unsure" value="unsure"><label for="c-unsure"><span class="emoji">🤔</span><span>I'm not sure</span></label></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 3 -->
+      <fieldset class="wstep hidden" data-step="2" style="border:0;padding:0;margin:0">
+        <span class="step-label">Step 3 of 4</span>
+        <legend class="hidden">Health situation</legend>
+        <h2>What's going on with your health?</h2>
+        <p class="hint">Choose anything that applies, in the past few months or ongoing.</p>
+        <div class="options">
+          <div class="option"><input type="checkbox" name="conditions" id="h-hospital" value="hospital"><label for="h-hospital"><span class="emoji">🏥</span><span>Recent hospital or rehab stay</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-fall" value="fall_injury"><label for="h-fall"><span class="emoji">🩹</span><span>A fall, fracture or injury</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-joint" value="surgery_joint"><label for="h-joint"><span class="emoji">🦴</span><span>Surgery or joint replacement<small>Hip, knee, shoulder, back</small></span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-stroke" value="stroke"><label for="h-stroke"><span class="emoji">🧩</span><span>Stroke</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-heart" value="heart"><label for="h-heart"><span class="emoji">❤️</span><span>Heart condition<small>Heart failure, AFib, heart attack</small></span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-bp" value="bp"><label for="h-bp"><span class="emoji">🩸</span><span>High blood pressure</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-copd" value="copd"><label for="h-copd"><span class="emoji">🫁</span><span>COPD or breathing problems</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-diabetes" value="diabetes"><label for="h-diabetes"><span class="emoji">🩺</span><span>Diabetes</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-kidney" value="kidney"><label for="h-kidney"><span class="emoji">💧</span><span>Kidney disease</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-dementia" value="dementia"><label for="h-dementia"><span class="emoji">🧠</span><span>Memory loss or dementia</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-neuro" value="neuro"><label for="h-neuro"><span class="emoji">⚡</span><span>Parkinson's, MS or similar</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-cancer" value="cancer"><label for="h-cancer"><span class="emoji">🎗️</span><span>Cancer</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-wound" value="wound"><label for="h-wound"><span class="emoji">🩹</span><span>A wound or sore that needs care</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-mood" value="mood"><label for="h-mood"><span class="emoji">🌧️</span><span>Feeling down, anxious or lonely</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-serious" value="serious"><label for="h-serious"><span class="emoji">🕊️</span><span>A serious or advanced illness</span></label></div>
+          <div class="option"><input type="checkbox" name="conditions" id="h-none" value="none"><label for="h-none"><span class="emoji">✨</span><span>None of these</span></label></div>
+        </div>
+        <div class="code-box">
+          <label for="codes">Have diagnosis codes? (optional)</label>
+          <input type="text" id="codes" placeholder="e.g. I63.9, E11.9, Z96.641" autocomplete="off">
+          <p>Find these on hospital discharge papers or doctor visit summaries. Separate multiple codes with commas.</p>
+          <div class="code-match" id="code-match" aria-live="polite"></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 4 -->
+      <fieldset class="wstep hidden" data-step="3" style="border:0;padding:0;margin:0">
+        <span class="step-label">Step 4 of 4</span>
+        <legend class="hidden">Daily life</legend>
+        <h2>What's hard right now?</h2>
+        <p class="hint">Choose anything that applies. This helps us find the right support.</p>
+        <div class="options">
+          <div class="option"><input type="checkbox" name="needs" id="n-homebound" value="homebound"><label for="n-homebound"><span class="emoji">🚪</span><span>Leaving home takes a lot of effort<small>Or isn't possible without help</small></span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-adl" value="adl"><label for="n-adl"><span class="emoji">🛁</span><span>Bathing, dressing or using the bathroom</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-mobility" value="mobility"><label for="n-mobility"><span class="emoji">🦯</span><span>Walking, balance or getting up</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-meds" value="meds"><label for="n-meds"><span class="emoji">💊</span><span>Keeping track of medications</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-transport" value="transport"><label for="n-transport"><span class="emoji">🚐</span><span>Getting to doctor appointments</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-meals" value="meals"><label for="n-meals"><span class="emoji">🍲</span><span>Shopping or cooking meals</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-alone" value="alone"><label for="n-alone"><span class="emoji">🏡</span><span>Living alone</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-caregiver" value="caregiver"><label for="n-caregiver"><span class="emoji">🫶</span><span>Family caregiver is overwhelmed</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-afford" value="afford"><label for="n-afford"><span class="emoji">💵</span><span>Affording premiums or prescriptions</span></label></div>
+          <div class="option"><input type="checkbox" name="needs" id="n-none" value="none"><label for="n-none"><span class="emoji">👍</span><span>Nothing right now</span></label></div>
+        </div>
+      </fieldset>
+
+      <p class="wizard-error hidden" id="wizard-error" role="alert"></p>
+      <div class="wizard-nav" id="wizard-nav">
+        <button type="button" class="btn btn-secondary" id="back-btn" style="visibility:hidden">&larr; Back</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Continue &rarr;</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="hidden" id="results" tabindex="-1">
+        <div class="results-head">
+          <span class="results-count" id="results-count"></span>
+          <h2>Here's what you may qualify for at home</h2>
+          <p class="hint">Based on your answers. A licensed provider confirms eligibility. We'll arrange that for you.</p>
+        </div>
+        <div id="results-list"></div>
+
+        <div class="signup" id="signup">
+          <h3>Let us set this up for you</h3>
+          <p style="color:var(--ink-soft)">A care advisor will review your results, confirm your coverage, and arrange a doctor or telehealth visit if one is needed. It's free, with no obligation.</p>
+          <form name="eligibility" method="POST" data-netlify="true" netlify-honeypot="company" data-ajax data-success="signup-ok">
+            <input type="hidden" name="form-name" value="eligibility">
+            <p class="hidden"><label>Leave this empty <input name="company"></label></p>
+            <input type="hidden" name="who"><input type="hidden" name="age"><input type="hidden" name="coverage">
+            <input type="hidden" name="conditions"><input type="hidden" name="needs"><input type="hidden" name="codes">
+            <input type="hidden" name="matched_services">
+            <div class="form-grid">
+              <div><label for="s-first">First name</label><input id="s-first" name="first_name" type="text" autocomplete="given-name" required></div>
+              <div><label for="s-last">Last name</label><input id="s-last" name="last_name" type="text" autocomplete="family-name" required></div>
+              <div><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div><label for="s-email">Email (optional)</label><input id="s-email" name="email" type="email" autocomplete="email"></div>
+              <div><label for="s-zip">ZIP code</label><input id="s-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required></div>
+              <div><label for="s-time">Best time to call</label>
+                <select id="s-time" name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+              <div class="full hidden" id="patient-name-wrap"><label for="s-patient">Name of the person who needs care</label><input id="s-patient" name="patient_name" type="text"></div>
+              <div class="full"><label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Thrive at Home Institute and its licensed provider partners may contact me by phone, text or email, including by automated means, about my results and home care services, and may use the health information I provided to help arrange care, as described in the <a href="privacy.html">Privacy Policy</a>. Consent isn't required to receive services. Message &amp; data rates may apply. Reply STOP to opt out.</span></label></div>
+              <div class="full"><button class="btn btn-primary btn-block" type="submit">Yes, help me get started</button></div>
+            </div>
+          </form>
+          <div id="signup-ok" class="success hidden" tabindex="-1">
+            <h3>You're all set. Help is on the way.</h3>
+            <p>A care advisor will call you within one business day to go over your options and next steps. Want to talk now? Call <a data-phone href="#">(888) 555-0199</a>.</p>
+            <p data-fallback class="hidden form-note">If you don't hear from us, please call us directly. Your request may not have gone through.</p>
+          </div>
+        </div>
+        <p class="form-note center" style="margin-top:22px"><a href="#" id="restart">Start over</a> · This is an educational screening, not a guarantee of coverage. Eligibility is confirmed by a licensed provider and your health plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-white.svg" alt="Thrive at Home Institute" width="240" height="53">
+        <p>Helping seniors, people recovering from injury, and their families get the care at home they've already earned.</p>
+      </div>
+      <div>
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="check.html">Check my benefits</a></li>
+          <li><a href="services.html">Services we arrange</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#faq">Questions &amp; answers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Who we are</a></li>
+          <li><a href="about.html#families">For families &amp; caregivers</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="privacy.html#terms">Terms &amp; disclosures</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Talk to Us</h4>
+        <ul>
+          <li><a data-phone href="#">(888) 555-0199</a></li>
+          <li data-hours></li>
+          <li><a data-email href="#"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Important:</strong> Thrive at Home Institute is a private, independent care navigation and referral service. We are not affiliated with, endorsed by, or acting on behalf of Medicare, Medicaid, the U.S. Department of Veterans Affairs, or any government agency or insurance company.</p>
+      <p>We do not provide medical care and do not diagnose conditions. Information on this website is for education only. Results from our benefits checker show services you <em>may</em> be eligible for; final eligibility and coverage are determined by a licensed healthcare provider and your health plan. Services are delivered by independent, licensed providers. You always have the right to choose your own providers, and using our service never obligates you to use any particular provider. Our service is free to you.</p>
+      <p>&copy; <span data-year>2026</span> Thrive at Home Institute. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/services-data.js"></script>
+<script src="assets/js/check.js"></script>
+</body>
+</html>

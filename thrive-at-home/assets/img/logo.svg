@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" role="img" aria-label="Thrive at Home Institute">
+  <title>Thrive at Home Institute</title>
+  <g transform="translate(2,4) scale(1.12)">
+  <!-- rays -->
+  <g stroke="#F2A93B" stroke-width="3" stroke-linecap="round">
+    <line x1="32" y1="27" x2="32" y2="22.5"/>
+    <line x1="22.4" y1="31.4" x2="19.4" y2="28.4"/>
+    <line x1="41.6" y1="31.4" x2="44.6" y2="28.4"/>
+  </g>
+  <!-- rising sun -->
+  <path d="M22 41 A10 10 0 0 1 42 41 Z" fill="#F2A93B"/>
+  <!-- roof -->
+  <path d="M9 31 L32 11.5 L55 31" fill="none" stroke="#1F5C55" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cradling hands -->
+  <path d="M12 41 C13.5 54.5 50.5 54.5 52 41" fill="none" stroke="#E07A5F" stroke-width="5.2" stroke-linecap="round"/>
+</g>
+  <text x="84" y="44" font-family="Fraunces, 'Iowan Old Style', Georgia, serif" font-size="34" font-weight="600" fill="#1F3B38" letter-spacing="-0.5">Thrive <tspan font-style="italic" font-weight="400" fill="#E07A5F">at</tspan> Home</text>
+  <text x="86" y="66" font-family="'Nunito Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F5C55" letter-spacing="5.6">INSTITUTE</text>
+</svg>
